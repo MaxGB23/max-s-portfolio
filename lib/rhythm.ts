@@ -15,7 +15,10 @@
  * INSIDE the box, and the rhythm there is split 50/50 — SECTION_GAP_HALF as the
  * page spacer plus SECTION_GAP_Y as this padding — so the visual total stays
  * SECTION_GAP; and `components/projects-catalog.tsx`, an index route without
- * page spacer pairs, where the section supplies its own vertical rhythm.
+ * page spacer pairs, where the section supplies HALF its rhythm: its `Section`
+ * carries SECTION_GAP_Y and `app/proyectos/page.tsx` mounts a bare
+ * SECTION_GAP_HALF `SectionSpacing` before the footer, so the
+ * catalogue-to-footer boundary also totals SECTION_GAP.
  *
  * FEATURED_GAP / FEATURED_GAP_LG — vertical gap between the stacked blocks of a
  * featured panel: 48px (`gap-12`), growing to 120px (`gap-30`) on tall×wide
@@ -52,7 +55,11 @@
  * SECTION_GAP_Y instead.
  */
 export const SECTION_GAP = "h-24 md:h-32";
-/** Half of SECTION_GAP — page-level share when contact splits its rhythm. */
+/**
+ * Half of SECTION_GAP - page-level share when a boundary splits its rhythm:
+ * contact on the home page, and the catalogue-to-footer boundary on
+ * `/proyectos`.
+ */
 export const SECTION_GAP_HALF = "h-12 md:h-16";
 /** Contact's own share of the rhythm: HALF of SECTION_GAP (visual total = SECTION_GAP). */
 export const SECTION_GAP_Y = "py-12 md:py-16";

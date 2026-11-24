@@ -45,17 +45,24 @@ Auditoria de separaciones: `scripts/section-spacing.mjs` (9 viewports, toleranci
 - `SECTION_GAP` = `h-24 md:h-32` (96/128px): separacion entre secciones
   top-level, consumida por `components/section-spacing.tsx` como altura del
   spacer de pagina.
-- `SECTION_GAP_Y` = `py-12 md:py-16` (48/64px): padding vertical DENTRO del
-  contenedor interno `#contact-content` de `#contacto`, consumido por
-  `contact-section.tsx` (`innerClassName`). Contacto es la UNICA seccion con
-  padding vertical propio: su cue de llegada (ring inset) se pinta en ese hijo
-  directo, asi que ahi necesita aire. Pintarlo en el shell daria un rectangulo
-  full-bleed. Por eso los dos pares de contacto (`pricing-contact` y
-  `contact-footer`) no llevan wrapper condicional: el ritmo se reparte 50/50
-  entre el spacer de pagina (`SECTION_GAP_HALF`, 48/64px, pasado explicitamente
-  por `app/page.tsx`) y ese padding (48/64px) — los mismos 96/128px visuales
-  entre Pricing<->Contacto y Contacto<->Footer (regla de 2 niveles: shell +
-  primer hijo, la misma que usan el aterrizaje del scroll y la auditoria).
+- `SECTION_GAP_Y` = `py-12 md:py-16` (48/64px): padding vertical DENTRO de un
+  contenedor. Dos consumidores, y los dos reparten su ritmo 50/50 con
+  `SECTION_GAP_HALF`:
+  - `#contact-content` en `#contacto` (`contact-section.tsx`, `innerClassName`).
+    Su cue de llegada (ring inset) se pinta en ese hijo directo, asi que ahi
+    necesita aire; pintarlo en el shell daria un rectangulo full-bleed. Por eso
+    los dos pares de contacto (`pricing-contact` y `contact-footer`) no llevan
+    wrapper condicional: el ritmo se reparte entre el spacer de pagina
+    (`SECTION_GAP_HALF`, 48/64px, pasado explicitamente por `app/page.tsx`) y
+    ese padding — los mismos 96/128px visuales entre Pricing<->Contacto y
+    Contacto<->Footer.
+  - el `Section` del catalogo (`components/projects-catalog.tsx`), que lo lleva
+    en el shell. `/proyectos` no anade pares a `PAGE_SPACER_CLASSES`: monta un
+    `SectionSpacing` con `SECTION_GAP_HALF` entre catalogo y footer, asi que ese
+    borde tambien suma 96/128px.
+
+  Regla de 2 niveles (shell + primer hijo), la misma que usan el aterrizaje del
+  scroll y la auditoria.
 - `FEATURED_GAP` = `gap-12` (48px) y `FEATURED_GAP_LG` =
   `[@media(min-width:1280px)_and_(min-height:900px)]:gap-30` (120px): gap
   vertical entre los bloques apilados de un panel featured (bloque de heading
@@ -88,8 +95,10 @@ pagina, `scripts/section-spacing.mjs` compensa el padding propio de
 (`scripts/rhythm-contract.mjs`) no cambiaron.
 
 La ruta `/proyectos` no consume `PAGE_SPACER_CLASSES`: esos seis pares describen
-la home. Su ritmo es el de su board (48/72px bajo los 64px de la navbar y
-48-96px alrededor del catalogo) y vive en `components-detail.md` 4.5b.
+la home. Su ritmo es el de su board (48/72px bajo los 64px de la navbar), con
+`SECTION_GAP_Y` (48/64px) bajo el titulo y un borde inferior de `SECTION_GAP`
+(96/128px: ese mismo padding mas un `SectionSpacing` con `SECTION_GAP_HALF`).
+El detalle vive en `components-detail.md` 4.5b.
 
 ## 4. Geometria por componente (4.1-4.4)
 

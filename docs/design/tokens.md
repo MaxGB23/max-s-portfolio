@@ -190,8 +190,11 @@ El ritmo vertical es un contrato de codigo con fuente unica en
   50/50: `SECTION_GAP_HALF` como spacer de pagina y este padding como mitad
   interior, y el total visual sigue siendo 96/128px.
 - **El catalogo** (`components/projects-catalog.tsx`): lo lleva en el shell del
-  `Section`; es una ruta de indice sin pares de espaciadores de pagina, asi que
-  ahi el `Section` aporta por si solo el ritmo vertical.
+  `Section`, y es una ruta de indice que NO anade pares a `PAGE_SPACER_CLASSES`.
+  El ritmo no lo aporta solo: el borde catalogo -> footer suma este padding
+  (48/64) y un `SectionSpacing` con `SECTION_GAP_HALF` que monta
+  `app/proyectos/page.tsx` (48/64), asi que el total es `SECTION_GAP`. Mismo
+  reparto 50/50 que `#contacto`, sin pares nuevos.
 
 La regla de 2 niveles (shell + primer hijo) es la que usan tanto
 `hooks/use-lenis.tsx` (aterrizaje) como `scripts/section-spacing.mjs` (auditoria)

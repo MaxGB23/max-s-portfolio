@@ -20,6 +20,7 @@ aquí obligaría a eximir el propio canon que la explica.
 | `FEATURED_STACK_GATE`, pin de GSAP del featured | 2026-10 | one-slide rule | [sections.md](sections.md) 4.4 |
 | `next-themes`, `ThemeProvider` | 2026-10-19 | `class="dark"` en el layout | [platform.md](platform.md) 7 |
 | `styles/globals.css` | 2026-11-07 | ninguno: nunca estuvo importado | [tokens.md](tokens.md) |
+| Divisor de "Trabajo anterior" del catalogo: aire extra (mt-16 pt-7 md:mt-20 md:pt-8) y regla superior | 2026-11-24 | cortes de grupo iguales, `mt-12 md:mt-14 2xl:mt-16` | [components-detail.md](components-detail.md) 4.5b |
 
 ## Por qué C3 no se marca a sí mismo
 

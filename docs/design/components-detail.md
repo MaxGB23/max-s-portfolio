@@ -47,10 +47,13 @@
   cabeceras de grupo son `h2`.
 - Catalogo: `Section insetClassName="px-6" className={SECTION_GAP_Y}`
   (`py-12 md:py-16` = 48/64, el mismo par que ya usaba el top; antes el bottom
-  era `pb-16 md:pb-24`, un numero suelto fuera del sistema). Cabecera de grupo `flex items-center gap-3 md:gap-4 mb-5 md:mb-6`
+  era `pb-16 md:pb-24`, un numero suelto fuera del sistema), y el borde con el
+  footer lo completa `app/proyectos/page.tsx` con un `SectionSpacing` de
+  `SECTION_GAP_HALF` (48/64): total `SECTION_GAP`, 96/128px. Cabecera de grupo `flex items-center gap-3 md:gap-4 mb-5 md:mb-6`
   con etiqueta `text-fluid-eyebrow` (15px a 375, 19px desde 1588) `font-semibold uppercase tracking-[0.12em]` y regla
-  `flex-1 h-px bg-border`; 48/56px entre grupos; "Trabajo anterior" con
-  `mt-16 pt-7 md:mt-20 md:pt-8 border-t`; grid `1/2/3` con `gap-6`.
+  `flex-1 h-px bg-border`; los dos cortes de grupo miden lo mismo, 48/56/64px
+  (`mt-12 md:mt-14 2xl:mt-16`); el divisor de "Trabajo anterior" con aire extra y
+  `border-t` queda retirado (`DEAD.md`); grid `1/2/3` con `gap-6`.
 - Entrada: `Reveal delayEnter` para el `h1` y cada cabecera, `earlyOnMobile` por
   grid. Sin movimiento propio, sin metricas vivas (S3), sin chip de estado (T2b)
   y sin conteos. Monta `Navbar` y `Footer` porque es un indice; la ficha no los

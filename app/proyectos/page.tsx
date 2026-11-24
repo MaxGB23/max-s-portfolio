@@ -4,7 +4,9 @@ import { ScrollProgress } from "@/components/scroll-progress";
 import { Navbar } from "@/components/navbar";
 import { ProjectsCatalog } from "@/components/projects-catalog";
 import { Footer } from "@/components/footer";
+import { SectionSpacing } from "@/components/section-spacing";
 import { translations, type Lang } from "@/data/translations";
+import { SECTION_GAP_HALF } from "@/lib/rhythm";
 
 // El catalogo es un INDICE, no una superficie de lectura: monta la navbar y el
 // footer, a diferencia de `/proyectos/[id]`, que esconde el chrome (S5/D10).
@@ -28,6 +30,10 @@ export default function ProjectsPage() {
       <ScrollProgress />
       <Navbar />
       <ProjectsCatalog />
+      {/* Borde catalogo -> footer: el catalogo aporta la mitad de su ritmo con
+          SECTION_GAP_Y y este espaciador la otra mitad, igual que el reparto
+          50/50 de #contacto. Total SECTION_GAP en toda resolucion. */}
+      <SectionSpacing height={SECTION_GAP_HALF} />
       <Footer />
     </main>
   );

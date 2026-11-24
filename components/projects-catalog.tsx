@@ -32,14 +32,18 @@ const GROUP_LABEL_KEYS: Record<CatalogGroupKind, TranslationKey> = {
 };
 
 /**
- * Divisor de "Trabajo anterior" (board `06-proyectos-desktop.html`): el mismo
- * encabezado de grupo, con una regla completa encima y mas aire. El margen del
- * primer grupo lo resuelve el indice del map, no el CSS de `:first-child`.
+ * Separador de grupo: los dos cortes miden lo mismo, 48 / 56 / 64px. El aire
+ * extra del divisor de "Trabajo anterior" (margen 64/80 mas padding 28/32) queda
+ * retirado, y con él su regla superior: el componente nunca implemento el
+ * `border-top` de los boards, asi que el divisor vivia solo como desnivel de
+ * aire. Retiro registrado en `docs/design/DEAD.md`; doc dueno en
+ * `components-detail.md` 4.5b. El margen del primer grupo lo resuelve el indice
+ * del map, no el CSS de `:first-child`.
  */
 const GROUP_WRAPPER_CLASS: Record<CatalogGroupKind, string> = {
   family: "",
-  projects: "mt-12 md:mt-14",
-  earlier: "mt-16 pt-7 md:mt-20 md:pt-8",
+  projects: "mt-12 md:mt-14 2xl:mt-16",
+  earlier: "mt-12 md:mt-14 2xl:mt-16",
 };
 
 export function ProjectsCatalog() {
