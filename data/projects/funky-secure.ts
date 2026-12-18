@@ -227,4 +227,42 @@ export const funkySecure: ProjectL = {
       en: "Are your repository and the machine that builds it configured the way you decided, and if not, what exactly do you do now?",
     },
   },
+  // Topologia de la seccion "Ingenieria" del MD: cuatro capas en una sola
+  // direccion, targets -> collectors -> reglas puras -> reporte/render.
+  architecture: {
+    name: {
+      es: "funky-secure",
+      en: "funky-secure",
+    },
+    description: {
+      es: "Cuatro capas en una sola dirección: targets → collectors → reglas puras → reporte/render",
+      en: "Four layers in one direction only: targets → collectors → pure rules → report/render",
+    },
+    children: [
+      {
+        name: {
+          es: "targets",
+          en: "targets",
+        },
+      },
+      {
+        name: {
+          es: "collectors",
+          en: "collectors",
+        },
+      },
+      {
+        name: {
+          es: "reglas puras",
+          en: "pure rules",
+        },
+      },
+      {
+        name: {
+          es: "reporte/render",
+          en: "report/render",
+        },
+      },
+    ],
+  },
 };

@@ -245,4 +245,58 @@ export const funkyForge: ProjectL = {
       en: "Have an idea that has not yet become a priced plan, and want to defend every number in front of a client?",
     },
   },
+  // Topologia de la seccion "Como esta construido" del MD: cuatro capas sin
+  // estado oculto; la capa, donde vive y quien la lee salen de esa tabla (S9).
+  architecture: {
+    name: {
+      es: "funky-forge",
+      en: "funky-forge",
+    },
+    description: {
+      es: "Cuatro capas sin estado oculto: el método, el CLI, los artefactos y los informes de compuerta",
+      en: "Four layers with no hidden state: the method, the CLI, the artifacts and the gate reports",
+    },
+    children: [
+      {
+        name: {
+          es: "Pack del método",
+          en: "Method pack",
+        },
+        description: {
+          es: "`skill/` · lo lee el agente en el proyecto donde se instaló",
+          en: "`skill/` · read by the agent in the project where it was installed",
+        },
+      },
+      {
+        name: {
+          es: "CLI",
+          en: "CLI",
+        },
+        description: {
+          es: "`bin/` y `src/` · lo lee el agente a través del shell",
+          en: "`bin/` and `src/` · read by the agent through the shell",
+        },
+      },
+      {
+        name: {
+          es: "Artefactos del proyecto",
+          en: "Project artifacts",
+        },
+        description: {
+          es: "`.funky-forge/*.md` · los lee la persona, el agente, el revisor y el CLI",
+          en: "`.funky-forge/*.md` · read by the person, the agent, the reviewer and the CLI",
+        },
+      },
+      {
+        name: {
+          es: "Informes de compuerta",
+          en: "Gate reports",
+        },
+        description: {
+          es: "`.funky-forge/gates/*.md` · los lee el CLI y quien audita la decisión",
+          en: "`.funky-forge/gates/*.md` · read by the CLI and whoever audits the decision",
+        },
+      },
+    ],
+  },
 };

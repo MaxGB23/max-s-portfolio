@@ -24,9 +24,11 @@ import { MEDIA_FIT_CONTAIN, linkLabelCode, type ProjectL } from "./types";
 export const gentlePiOrcaStatus: ProjectL = {
   id: "gentle-pi-orca-status",
   title: {
-    // Nombre propio del paquete publicado en npm: identidad a proposito.
-    es: "gentle-pi-orca-status",
-    en: "gentle-pi-orca-status",
+    // Nombre corto de producto (el MD lo titula "Orca Status for Gentle Shell").
+    // Dos palabras para que el detalle aplique su estilo de titulo (la ultima
+    // palabra en acento), igual que "Funky AI". El slug npm sigue siendo el id.
+    es: "Orca Status",
+    en: "Orca Status",
   },
   category: {
     // Misma familia que el hub: herramienta para arneses de agentes en la
