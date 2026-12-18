@@ -66,7 +66,7 @@ Presupuesto = líneas cambiadas del rango, con `git diff --shortstat <base> <tip
 | 15 | `slice/15-measurement-scripts` | `2ba6290` | 734 | `slice/14` | scripts de medición de ritmo y RSC — `size:exception` |
 | 16 | `slice/16-live-docs` | `13aaf00`, `2121904`, `bdc5d61` | 69 | `slice/15` | corregir afirmaciones vivas + registro del pase |
 | 17 | `slice/17-forge-data` | `1d4ca2c` | 90 | `slice/16` | datos medidos de la ficha Forge |
-| 18 | `slice/18-delivery-record` | `1d4ca2c..10656b6` (14) | 1539 | `slice/17` | registro de entrega, correcciones del plan, narrativas e imágenes de Forge, ritmo del catálogo, data nueva de Forge y Secure y este re-medido — `size:exception` |
+| 18 | `slice/18-delivery-record` | `1d4ca2c..8f7776a` (18) | 1774 | `slice/17` | registro de entrega, correcciones del plan, narrativas e imágenes de Forge, ritmo del catálogo, data nueva de Forge y Secure, ficha `gentle-pi-orca-status` y este re-medido — `size:exception` |
 
 **Excepciones de tamaño (6).** El presupuesto cede en seis cortes, con motivo:
 
@@ -157,3 +157,15 @@ git rev-list --count origin/main..HEAD                -> 38
 ```
 
 Las slices 01–17 no cambian (sus tips son anteriores a `1d4ca2c`). La slice 18 absorbe los 14 commits posteriores y queda con presupuesto medido de 1539 líneas, declarado como sexta excepción de tamaño. La data nueva de Forge y Secure entra en `10656b6`; los MD de `docs/projects/candidatos/` siguen sin trackear (S16 de `odd/tasks/projects-catalog.md`).
+
+**L9** (2026-12-18, re-medido final tras la ficha nueva). `HEAD` = `8f7776a`:
+
+```
+git rev-list --count origin/main..HEAD                -> 42
+ git diff --shortstat origin/main...HEAD               -> 85 files changed, 9765 insertions(+), 269 deletions(-)
+ git rev-list --count 1d4ca2c..8f7776a                 -> 18
+ git diff --shortstat 1d4ca2c..8f7776a                  -> 42 files changed, 1774 insertions(+), 172 deletions(-)
+ git log --oneline origin/feat/projects-catalog..HEAD  -> 11 commits sin empujar
+```
+
+La tabla de Cortes usa ya esta medida para la slice 18 (`slice/18-delivery-record` apunta a la cabeza de la rama, que incluye este registro). Las slices 01–17 no cambian. Lo unico que falta de la entrega es el push y los PRs, que esperan aprobación explicita del dueño.
