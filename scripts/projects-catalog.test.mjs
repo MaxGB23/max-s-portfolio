@@ -136,16 +136,15 @@ test('status: "finished" es exactamente 2 y son Grinchmas Kart y Cumyxel', () =>
   );
 });
 
-// `funky-forge` quedo publicado (`0.2.0`, 2026-11-11), asi que su estado es el
-// default (`active`) y no lleva sello. `pre-release` describe solo a Secure
-// mientras no haya release.
-test('status: "pre-release" solo lo declara funky-secure', () => {
+// `funky-forge` (`0.4.0`, 2026-12-16) y `funky-secure` (`0.16.1`) ya estan
+// publicados, asi que su estado es el default (`active`) y ninguno lleva sello.
+test('ninguna ficha declara status: "pre-release"', () => {
   const preRelease = topLevelStringProps(fichaFiles(), "status").filter(
     (entry) => entry.value === "pre-release",
   );
   assert.deepEqual(
     preRelease.map((entry) => entry.file),
-    ["data/projects/funky-secure.ts"],
+    [],
   );
 });
 

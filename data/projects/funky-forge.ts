@@ -1,22 +1,21 @@
 // Ficha `funky-forge` en el shape bilingue `ProjectL`.
 //
-// FUENTE UNICA: docs/projects/drafts/portfolio-funky-ai/funky-forge.md (el
-// borrador del producto, en ingles) mas la mencion de legacy que ya vive en
-// `data/projects/funky-ai.ts` (`detail.solution` y `architecture`). La hoja ES
-// ordena y traduce ese material; la `en` va al lado. No se reescribe la ficha
-// del hub (S6).
+// FUENTE UNICA: docs/projects/candidatos/portfolio-funky-forge.md y
+// docs/projects/candidatos/portfolio-npm-launch-forge.md (data 0.4.0, revisada
+// contra el registro, el repo y GitHub el 2026-12-16). Son INPUT del worktree,
+// sin commitear (S16): esta ficha es la unica copia versionada de esa data. La
+// hoja ES ordena y traduce el material; la `en` va al lado. No se reescribe la
+// ficha del hub (S6).
 //
-// CIFRAS: desde la publicacion de la `0.2.0` (2026-11-11) la fuente de los
-// numeros es `docs/projects/candidatos/portfolio-npm-launch-forge.md`, revisado
-// contra el registro y el repo el 2026-11-18. Siguen fuera las estimaciones del
-// autor (S9): el borrador del producto solo traia un "~50% faster" que el propio
-// documento firma como estimacion, no como medicion. Las cuatro metricas son
-// hechos medidos: fases del metodo, archivos del paquete, tests de la suite y
-// credenciales.
+// CIFRAS (S9): todas salen de los dos MD. Las cuatro metricas son hechos
+// medidos: fases con compuerta, archivos del paquete 0.4.0, tests de la suite y
+// dependencias. Queda fuera lo que ningun MD publica; el "~50% faster" del
+// borrador viejo era estimacion del autor, no medicion.
 //
 // SIN `home` (S2): forge vive en el catalogo y no en la home. La media es el
-// diagrama del flujo de estimacion, dibujado para esta ficha; no es una captura
-// del producto y no reusa nada del hub (S7).
+// diagrama del flujo de propuesta y estimacion, dibujado para esta ficha, y la
+// galeria son los tres stills que ya vivian en
+// `public/images/projects/funky-forge/`; no reusa nada del hub (S7).
 
 import { MEDIA_FIT_CONTAIN, linkLabelCode, type ProjectL } from "./types";
 
@@ -34,26 +33,26 @@ export const funkyForge: ProjectL = {
     en: "Dev Tools / AI Engineering",
   },
   hook: {
-    es: "CLI que convierte una idea difusa en un plan con arquitectura revisada y costos estimados: init, assess, estimate y pipeline, cada uno con su documento Markdown revisable.",
-    en: "CLI that turns a fuzzy idea into a plan with a reviewed architecture and estimated costs: init, assess, estimate and pipeline, each with its own reviewable Markdown document.",
+    es: "Método portable y CLI determinista que planifica y cotiza un proyecto en cuatro fases con compuerta —problema, diseño, estimación y propuesta—: cada número se rastrea hasta un artefacto escrito, una revisión independiente y una decisión humana.",
+    en: "Portable method and deterministic CLI that plans and prices a project in four gated phases — problem, design, estimation and proposal: every number traces back to a written artifact, an independent review and a human decision.",
   },
   metric: {
-    es: "De idea difusa a arquitectura costeada, con las decisiones escritas",
-    en: "From a fuzzy idea to a costed architecture, with the decisions written down",
+    es: "Un precio que se puede defender, con cuatro compuertas y decisión humana",
+    en: "A price you can defend, with four gates and a human decision",
   },
   // Stack names: no se traducen.
-  tags: ["Node.js", "TypeScript", "CLI", "pnpm", "Markdown"],
+  tags: ["Node.js", "JavaScript", "JSDoc", "CLI", "pnpm", "Markdown"],
   image: "/images/projects/funky-forge/main.jpg",
   imageAlt: {
-    es: "Diagrama del flujo de estimacion de funky-forge: artefactos, revision por pares, checklist automatico y motor de precios PERT",
-    en: "Diagram of the funky-forge estimation workflow: artifacts, peer review, automated checklist and a PERT pricing engine",
+    es: "Diagrama del flujo de propuesta y estimación de funky-forge: cuatro artefactos, revisión independiente y ciega, checklist automático de integridad, cobertura y aritmética, y motor de precios PERT hasta la propuesta final aprobada",
+    en: "Diagram of the funky-forge proposal and estimation workflow: four artifacts, independent blind review, automated checklist for integrity, coverage and arithmetic, and a PERT pricing engine up to the approved final proposal",
   },
   // La media es un diagrama con texto legible, no una captura: recortarla corta
   // el titulo a mitad de palabra. `contain` la muestra entera, sin recortar.
   mediaFit: MEDIA_FIT_CONTAIN,
-  // Publicado: `funky-forge@0.2.0` esta en el registro desde el 2026-11-11, asi
-  // que el estado vuelve al default (`active`) y no lleva sello. `pre-release`
-  // describia la etapa previa a publicar; hoy seria un claim falso en la UI.
+  // Publicado: `funky-forge@0.4.0` es `latest` en el registro desde el
+  // 2026-12-16, asi que el estado es el default (`active`) y no lleva sello.
+  // `pre-release` describia la etapa previa a publicar; hoy seria un claim falso.
   lineage: "funky-ai",
   links: [
     {
@@ -69,16 +68,21 @@ export const funkyForge: ProjectL = {
       url: "https://www.npmjs.com/package/funky-forge",
       external: true,
     },
+    {
+      label: { es: "Ver release v0.4.0", en: "View release v0.4.0" },
+      url: "https://github.com/MaxGB23/funky-forge/releases/tag/v0.4.0",
+      external: true,
+    },
   ],
   detail: {
     headline: {
-      es: "De la idea difusa al plan con costos, antes de escribir código",
-      en: "From a fuzzy idea to a costed plan, before writing any code",
+      es: "De la idea al plan cotizado, con cada número rastreable hasta su fuente",
+      en: "From the idea to the priced plan, with every number traceable to its source",
     },
     summary: {
-      es: "funky-forge ordena la fase previa al código en una secuencia de comandos, y cada uno produce un artefacto Markdown que se puede revisar: los canvases de proyecto e infraestructura primero, después la revisión de arquitectura con su registro de decisiones, y por último la guía de costos de infraestructura con factores, buffers y TCO. El CLI prepara el material y no pretende juzgar arquitectura ni precios: la revisión y la conversación de costos ocurren en una sesión de IA guiada por los prompts generados, y lo decidido queda en archivos de decisión vivos. Las decisiones existentes nunca se sobrescriben solas, y `pipeline` comparte el estado entre assess y estimate para trabajo en equipo o repartido en varias sesiones.",
+      es: "funky-forge es un método portable en forma de skill para cualquier arnés de agente, más un CLI pequeño y determinista que se niega a que el método se rompa por accidente. Planifica y cotiza un proyecto en cuatro fases con compuerta —problema, diseño, estimación y propuesta—: cada fase deja un artefacto Markdown, pasa `check`, recibe la revisión de un revisor independiente, ciego y de solo lectura, y solo avanza cuando una persona la aprueba. La aprobación no es un flag: es el `approved_hash` del cuerpo normalizado, así que editar un artefacto aprobado lo devuelve a `APPROVED_CONTENT_CHANGED` y deja a sus dependientes en `STALE_ARTIFACT`. El paquete no tiene dependencias, ni de runtime ni de desarrollo, no abre sockets y corre en Node.js 22 o superior; el precio se calcula con horas PERT y cada número se rastrea hacia un artefacto, una revisión independiente y una decisión humana.",
       // La copia ES no lleva pares `**`: el EN tampoco los inventa (docs/i18n.md:25).
-      en: "funky-forge structures the pre-code phase into a sequence of commands, and each one produces a Markdown artifact that can be reviewed: the project and infrastructure canvases first, then the architecture review with its decision record, and finally the infrastructure cost guide with cost factors, buffers and TCO. The CLI prepares the material and does not pretend to judge architecture or pricing: the review and the pricing conversation happen in an AI session guided by the generated prompts, and the outcomes live in living decision files. Existing decisions are never overwritten automatically, and `pipeline` shares the state between assess and estimate for team work or for work spread across several sessions.",
+      en: "funky-forge is a portable method in the shape of a skill for any agent harness, plus a small deterministic CLI that refuses to let the method break by accident. It plans and prices a project in four gated phases — problem, design, estimation and proposal: each phase leaves a Markdown artifact, passes `check`, receives a review from an independent, blind, read-only reviewer, and only advances when a human approves it. Approval is not a flag: it is the `approved_hash` of the normalized body, so editing an approved artifact returns it to `APPROVED_CONTENT_CHANGED` and leaves its dependents in `STALE_ARTIFACT`. The package has no dependencies, runtime or development, opens no sockets and runs on Node.js 22 or newer; the price is computed with PERT hours and every number traces back to an artifact, an independent review and a human decision.",
     },
     // metrics[0] = metrica RAIZ del detail (nodo raiz de la topologia).
     metrics: [
@@ -89,28 +93,28 @@ export const funkyForge: ProjectL = {
           en: "4",
         },
         label: {
-          es: "fases con compuertas: problema, diseño, estimación y propuesta",
+          es: "fases con compuerta: problema, diseño, estimación y propuesta",
           en: "gated phases: problem, design, estimation and proposal",
         },
       },
       {
         value: {
-          es: "39",
-          en: "39",
+          es: "42",
+          en: "42",
         },
         label: {
-          es: "archivos en el paquete publicado, versión 0.2.0",
-          en: "files in the published package, version 0.2.0",
+          es: "archivos en el paquete publicado, versión 0.4.0",
+          en: "files in the published package, version 0.4.0",
         },
       },
       {
         value: {
-          es: "289",
-          en: "289",
+          es: "376",
+          en: "376",
         },
         label: {
-          es: "tests en 24 archivos, sin skips, sin relojes ni azar",
-          en: "tests across 24 files, no skips, no clocks, no randomness",
+          es: "tests en 26 archivos, 0 fallos, 0 omitidos",
+          en: "tests across 26 files, 0 failures, 0 skipped",
         },
       },
       {
@@ -119,87 +123,126 @@ export const funkyForge: ProjectL = {
           en: "0",
         },
         label: {
-          es: "credenciales en el repositorio y en los secretos de Actions",
-          en: "credentials in the repository and in the Actions secrets",
+          es: "dependencias de runtime y de desarrollo",
+          en: "runtime and development dependencies",
         },
       },
     ],
     problem: {
-      es: "La planificación es donde más proyectos se tuercen en silencio: una idea vaga salta directo al código sin una definición acordada de qué se construye ni para quién; la discusión de arquitectura no deja registro de decisiones; y los costos de infraestructura se adivinan tarde, cuando el stack ya está elegido. El resultado es un stack que nadie revisó, costos que nadie estimó y decisiones que nadie escribió.",
-      en: "Planning is where most projects quietly go wrong: a vague idea jumps straight into code with no agreed definition of what is being built or for whom; the architecture discussion leaves no decision record; and infrastructure costs are guessed late, after the stack has already been chosen. The result is a stack nobody reviewed, costs nobody estimated, and decisions nobody wrote down.",
+      es: "Cotizar software a mano falla siempre en los mismos sitios: el alcance se negocia en una conversación y cada lado lo recuerda distinto; la estimación vive en una hoja de cálculo sin procedencia, con horas PERT por tarifa y sin saber de dónde sale cada hora ni cuándo dejó de ser cierta; la propuesta repite el precio viejo cuando la estimación cambia; el precio no lo firma nadie, así que si se mueve no hay registro de quién lo autorizó ni de cuándo; y el proceso de revisión se vuelve un bucle caro, con decenas de revisiones para cuatro documentos y hallazgos que oscilan en lugar de converger. La respuesta es un trato incómodo pero honesto: un artefacto que cambió después de ser aprobado no está aprobado.",
+      en: "Pricing software by hand fails in the same places every time: scope is negotiated in a conversation and each side remembers it differently; the estimate lives in a spreadsheet without provenance, PERT hours times a rate, with no record of where each hour came from or when it stopped being true; the proposal repeats the old price when the estimate changes; nobody signs the price, so when it moves there is no record of who authorized it or when; and the review process turns into an expensive loop, with dozens of reviews for four documents and findings that oscillate instead of converging. The answer is an uncomfortable but honest deal: an artifact that changed after it was approved is not approved.",
     },
     role: [
       {
-        es: "Diseñé los cuatro comandos sobre un mismo contrato de manejo de archivos: un prompt solo aparece cuando la operación podría perder algo.",
-        en: "Designed the four commands on a single file-handling contract: a prompt is only shown when the operation could lose something.",
+        es: "Diseñé el método como skill portable y el CLI que hace ejecutables sus reglas: una regla que no se puede violar es ejecutable y el resto es un prompt, así que `check` se niega en vez de advertir y seguir.",
+        en: "Designed the method as a portable skill and the CLI that makes its rules executable: a rule that cannot be violated is executable and the rest is a prompt, so `check` refuses instead of warning and moving on.",
       },
       {
-        es: "Implementé la preservación de decisiones: canvases, patrones de riesgo y registros de decisiones nunca se sobrescriben; sin TTY las guías se omiten y las decisiones quedan intactas.",
-        en: "Implemented decision preservation: canvases, risk patterns and decision records are never overwritten; without a TTY the guides are skipped and the decisions stay intact.",
+        es: "Implementé la compuerta por hash: `approve` escribe el `approved_hash` del cuerpo normalizado y re-lee el archivo para verificar el hash en vez de creer en su propio éxito; editar un artefacto aprobado lo devuelve a `APPROVED_CONTENT_CHANGED` y marca `STALE_ARTIFACT` a los dependientes que estaban aprobados.",
+        en: "Implemented the hash gate: `approve` writes the `approved_hash` of the normalized body and re-reads the file to verify the hash instead of trusting its own success; editing an approved artifact returns it to `APPROVED_CONTENT_CHANGED` and marks the dependents that were approved as `STALE_ARTIFACT`.",
       },
       {
-        es: "Construí el pipeline con estado compartido en `context.json` (schema v2, con migración automática desde v1) y una salida `pipeline status --json` determinista para integraciones.",
-        en: "Built the pipeline with state shared through `context.json` (schema v2, migrating v1 automatically) and a deterministic `pipeline status --json` output for integrations.",
+        es: "Construí la publicación sin credenciales: stage por OIDC, aprobación humana con 2FA, dos atestaciones (npm publish v0.1 y SLSA provenance v1), GitHub Release inmutable y un guard que sale con código `2` si el tag no nombra la versión del manifiesto.",
+        en: "Built the credential-free publishing chain: OIDC staging, human approval with 2FA, two attestations (npm publish v0.1 and SLSA provenance v1), an immutable GitHub Release and a guard that exits with code `2` if the tag does not name the manifest version.",
       },
       {
-        es: "Escribí la guía de costos con embedding aditivo por marcador: las secciones nuevas se agregan sin tocar las que ya existían.",
-        en: "Wrote the cost guide with additive embedding by marker: new sections are appended without touching the existing ones.",
+        es: "Escribí la política de pruebas y su deuda: 376 tests en 26 archivos que recorren el contrato —código de salida, bytes impresos, estado del árbol— y una sección que nombra con archivo y línea cada aserción débil que se aceptó.",
+        en: "Wrote the test policy and its debt: 376 tests across 26 files that exercise the contract — exit code, printed bytes, tree state — and a section naming, with file and line, every weak assertion that was accepted.",
+      },
+      {
+        es: "Publiqué las validaciones con sus huecos: seis corridas documentadas, con los tokens y el tiempo declarados `not measured` y `not recorded` en vez de taparse con estimaciones.",
+        en: "Published the validations with their gaps: six documented runs, with tokens and time declared `not measured` and `not recorded` instead of being papered over with estimates.",
       },
     ],
     solution: [
       {
         // Cada `**Label**` abre y cierra aqui, igual que en el ES.
-        es: "**init, el qué antes del cómo** — genera el brief funcional antes de los canvases técnicos, para que la definición del producto preceda a la elección del stack.",
-        en: "**init, what before how** — generates the functional brief before the technical canvases, so the product definition precedes the stack choice.",
+        es: "**Cuatro fases con compuerta** — `problem` produce `brief.md`, `design` produce `design.md`, `estimate` produce `estimate.md` y `proposal` produce `proposal.md`; una fase avanza solo cuando `check` pasa, el informe de compuerta no dice `BLOCK` y una persona la aprueba.",
+        en: "**Four gated phases** — `problem` produces `brief.md`, `design` produces `design.md`, `estimate` produces `estimate.md` and `proposal` produces `proposal.md`; a phase advances only when `check` passes, the gate report does not say `BLOCK` and a human approves it.",
       },
       {
-        es: "**assess, revisión de arquitectura con registro de decisiones** — arma la sesión con un prompt, una plantilla de decisiones y una referencia de patrones de riesgo que el equipo edita; los patrones son candidatos a evaluar, no riesgos confirmados.",
-        en: "**assess, architecture review with a decision record** — prepares the session with a prompt, a decisions template and a team-editable risk-patterns reference; the patterns are candidates to evaluate, not confirmed risks.",
+        es: "**Seis comandos y tres códigos de salida** — `install`, `init`, `check`, `approve`, `stale` y `calc`; `0` pasó, `1` falló y `2` es una decisión que solo una persona puede tomar. Los 51 códigos de error con nombre propio están catalogados en `docs/cli.md`.",
+        en: "**Six commands and three exit codes** — `install`, `init`, `check`, `approve`, `stale` and `calc`; `0` passed, `1` failed and `2` is a decision only a human can make. The 51 named error codes are catalogued in `docs/cli.md`.",
       },
       {
-        es: "**estimate, costos antes de bloquear el stack** — cruza los canvases con las decisiones de arquitectura y produce una guía de discusión declarativa con factores de costo, buffers y TCO, más temas opcionales que se incrustan de forma aditiva.",
-        en: "**estimate, costs before the stack is locked in** — crosses the canvases with the architecture decisions and produces a declarative discussion guide with cost factors, buffers and TCO, plus optional topic sections that embed additively.",
+        es: "**Aprobación por hash, no por flag** — la aprobación es el `approved_hash` del cuerpo normalizado; editar un artefacto aprobado lo devuelve a `APPROVED_CONTENT_CHANGED` y deja a sus dependientes en `STALE_ARTIFACT` hasta que alguien vuelva a pasar por la compuerta.",
+        en: "**Approval by hash, not by flag** — approval is the `approved_hash` of the normalized body; editing an approved artifact returns it to `APPROVED_CONTENT_CHANGED` and leaves its dependents in `STALE_ARTIFACT` until someone goes through the gate again.",
       },
       {
-        es: "**pipeline, estado compartido entre fases** — orquesta assess y estimate con estado por fase, artefactos y errores; `pipeline assess` corre antes que `pipeline estimate`, y una fase interrumpida se reintenta sola.",
-        en: "**pipeline, state shared across phases** — orchestrates assess and estimate with per-phase status, artifacts and errors; `pipeline assess` runs before `pipeline estimate`, and an interrupted phase re-runs on its own.",
+        es: "**El costo del flujo sigue al proyecto** — el riesgo decide la profundidad de la revisión (`light` o `deep` por disparadores explícitos) y el dinero en juego decide cuántas rondas puede correr: dos rondas por defecto por fase, y una tercera es decisión humana registrada en `decisions.md`.",
+        en: "**The cost of the flow follows the project** — risk decides the depth of the review (`light` or `deep` by explicit triggers) and the money at stake decides how many rounds it can run: two rounds per phase by default, and a third is a human decision recorded in `decisions.md`.",
       },
       {
-        es: "**Contrato de retroalimentación** — un archivo nuevo se crea sin preguntar, una guía regenerable pregunta Y/N antes de actualizarse, una decisión existente nunca se sobrescribe y una operación aditiva corre sin preguntar porque nada se puede perder. \"El usuario declinó actualizar\" es una finalización exitosa, no un error.",
-        en: "**Feedback contract** — a new file is created without asking, a regenerable guide asks Y/N before updating, an existing decision is never overwritten, and an additive operation runs without asking because nothing can be lost. \"The user declined to update\" is a successful completion, not an error.",
+        es: "**La tarifa es una decisión humana con base registrada** — `calc` se niega con `RATE_MISSING` mientras `hourly_rate` no sea numérico, y el registro distingue `user-provided` de `market-reference` con referencias fechadas.",
+        en: "**The rate is a human decision with a recorded basis** — `calc` refuses with `RATE_MISSING` while `hourly_rate` is not numeric, and the record distinguishes `user-provided` from `market-reference` with dated references.",
+      },
+      {
+        es: "**Informe de compuerta v2** — `schema: 1` y `method_version: 1` obligatorios, `artifact_hash` para el cuerpo que leyó la revisión y `approved_hash` para el que queda en pie; un valor ausente o desconocido se rechaza con un mensaje de cuatro partes, sin lectura dual ni migración automática.",
+        en: "**Gate report v2** — `schema: 1` and `method_version: 1` are mandatory, `artifact_hash` covers the body the review read and `approved_hash` the body that stands; a missing or unknown value is rejected with a four-part message, with no dual read and no automatic migration.",
       },
     ],
     stack: [
       {
-        es: "Entorno de ejecución: Node.js",
-        en: "Runtime: Node.js",
+        es: "Entorno de ejecución: Node.js 22 o superior",
+        en: "Runtime: Node.js 22 or newer",
       },
       {
-        es: "Lenguaje: TypeScript",
-        en: "Language: TypeScript",
+        es: "Lenguaje: JavaScript ESM con JSDoc",
+        en: "Language: JavaScript ESM with JSDoc",
       },
       {
         es: "Superficie: CLI sin interfaz gráfica",
         en: "Surface: CLI with no graphical interface",
       },
       {
+        es: "Pruebas: `node --test` con `node:assert/strict`, sin build ni `dist/`",
+        en: "Tests: `node --test` with `node:assert/strict`, no build and no `dist/`",
+      },
+      {
+        es: "Dependencias: cero de runtime y cero de desarrollo",
+        en: "Dependencies: zero runtime and zero development",
+      },
+      {
         es: "Gestor de paquetes: pnpm",
         en: "Package manager: pnpm",
       },
       {
-        es: "Artefactos: documentos Markdown revisables por comando",
-        en: "Artifacts: reviewable Markdown documents per command",
+        es: "Artefactos: documentos Markdown por fase en `.funky-forge/`",
+        en: "Artifacts: Markdown documents per phase in `.funky-forge/`",
       },
       {
-        es: "Estado del pipeline: `context.json` con esquema versionado",
-        en: "Pipeline state: `context.json` with a versioned schema",
+        es: "Licencia: MIT",
+        en: "License: MIT",
       },
     ],
-    // Sin captura propia todavia: el fallback de la ficha es render-safe.
-    gallery: [],
+    // Tres stills que ya existian para esta ficha (commit 59f802a): el metodo de
+    // compuertas, la aprobacion por huella y la procedencia del precio.
+    gallery: [
+      {
+        src: "/images/projects/funky-forge/gate-method.jpg",
+        alt: {
+          es: "Diagrama del método de compuertas de funky-forge: cuatro fases —problema, diseño, estimación y propuesta—, cada una con su artefacto, su compuerta y su huella SHA-256, más el contrato de códigos de salida 0, 1 y 2",
+          en: "Diagram of the funky-forge gate method: four phases — problem, design, estimation and proposal — each with its artifact, its gate and its SHA-256 fingerprint, plus the exit-code contract 0, 1 and 2",
+        },
+      },
+      {
+        src: "/images/projects/funky-forge/approved-fingerprint.jpg",
+        alt: {
+          es: "Portada del concepto de aprobación de funky-forge: aprobado es una huella y no una promesa, con un `proposal.md` aprobado y su hash SHA-256",
+          en: "Cover of the funky-forge approval idea: approved is a fingerprint, not a promise, with an approved `proposal.md` and its SHA-256 hash",
+        },
+      },
+      {
+        src: "/images/projects/funky-forge/price-provenance-neon.jpg",
+        alt: {
+          es: "Diagrama de procedencia del precio: cada número del precio llega desde `brief.md`, `design.md`, `estimate.md`, `proposal.md`, el informe de compuerta y una huella SHA-256",
+          en: "Price provenance diagram: every number in the price comes from `brief.md`, `design.md`, `estimate.md`, `proposal.md`, the gate report and a SHA-256 fingerprint",
+        },
+      },
+    ],
     cta: {
-      es: "¿Vas a arrancar un proyecto y todavía no está claro qué se construye, con qué stack ni cuánto cuesta la infraestructura?",
-      en: "About to start a project and still unsure what gets built, with which stack, or what the infrastructure will cost?",
+      es: "¿Tienes una idea que todavía no se convierte en un plan con precio, y quieres poder defender cada número ante un cliente?",
+      en: "Have an idea that has not yet become a priced plan, and want to defend every number in front of a client?",
     },
   },
 };

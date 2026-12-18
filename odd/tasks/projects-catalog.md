@@ -260,6 +260,31 @@ mantenemos en toda la pagina".
 - Contraste: ningún par de texto en AA fallido. Los pares medidos que ya fallan en
   el tema oscuro (`design/system.md` sección 8) no se replican en la ruta nueva.
 
+### S14 — El proyecto nuevo fuera de la home
+
+El dueño (2026-12-18, verbatim): «como por ahora no está decidido, creo que
+queda fuera de la home, pero listado en el catalogo, queda pendiente la
+decision de ver si es lo suficientemente bueno para reemplazar a uno de la
+home». `gentle-pi-orca-status` entra como ficha nueva sin `home` (solo
+catálogo); no toca los 3 featured ni la grilla de 6. Sigue necesitando un
+asset propio antes de existir como ficha (S8).
+
+### S15 — Data primero, sin jueces, delegando lo pesado
+
+El dueño (2026-12-18, verbatim): «data primero y remedir, dejaremos de lado la
+estrategia de jueces, ya que cuento con model quota mensual limitada, 98%, por
+lo que debemos delegar exploraciones y lakras, o verifiers cuando corresponda,
+para optimizar el costo de tokens y entregar buenos resultados. Sin
+sobreingenieria». Orden: actualizar fichas con la data nueva y después
+re-medir la tabla de entrega antes de cortar slices. Sin rondas de funky-judge
+en esta fase.
+
+### S16 — Los MD de candidatos son input, no se commitean
+
+El dueño (2026-12-18, verbatim): «no quiero commitear la data por ahora, solo
+la utilizaremos». Los archivos bajo `docs/projects/candidatos/` que llegan o
+cambian con esta data quedan fuera del índice; no se commitean ni se borran.
+
 ## Tasks
 
 - T0 — Design system sync + artboards · S10 · inline + worker · commit: —
@@ -273,6 +298,10 @@ mantenemos en toda la pagina".
 - T7 — Hub: enlaces legacy de forge y secure a sus fichas nuevas · S7 · inline · commit: —
 - T8 — Verificación de `/proyectos`: gates, pasada manual escritorio/móvil, contraste y comportamiento de entrada heredado (misma coreografía que la home, sin copia local) · S12, S13 · inline · commit: —
 - T9 — Navbar route-aware: `#proyectos` en `/`, `/proyectos` en `/proyectos`, con el ítem marcado como actual · S5 · inline · commit: —
+- T10 — Data funky-forge 0.4.0 en `data/projects/funky-forge.ts` desde `docs/projects/candidatos/portfolio-funky-forge.md` y `portfolio-npm-launch-forge.md` · S8, S9, S15, S16 · worker · commit: —
+- T11 — Data funky-secure 0.16.1 en `data/projects/funky-secure.ts` desde `portfolio-funky-secure.md` y `portfolio-npm-launch-secure.md`; `status` `pre-release` → `active` · S8, S9, S15, S16 · worker · commit: —
+- T12 — Ficha `gentle-pi-orca-status`: solo catálogo (`home` ausente), sin linaje (no hay ficha padre), `status: "active"`; necesita asset propio antes de existir (S8) · S14, S9 · worker · commit: —
+- T13 — Re-medir la tabla de entrega de `odd/tasks/projects-catalog-delivery.md` contra `origin/main` en el HEAD con la data nueva, antes de cortar slices · S15 · inline · commit: —
 
 ## Log
 
@@ -543,3 +572,18 @@ estado): una sola decision de diseno puede resolver los dos.
    las cuales ~4223 son los tableros de fase 0 (`design/**`, incluye
    `design/system.md`). El codigo ronda las 3800 lineas: la entrega es la PR
    unica acordada (D13), no una PR pequena.
+
+---
+
+**2026-12-18 — Data nueva de los proyectos faltantes (dueño)**
+
+Archivos llegados al worktree, sin commitear (S16):
+
+- `M docs/projects/candidatos/portfolio-funky-forge.md` (576 líneas, data 0.4.0)
+- `M docs/projects/candidatos/portfolio-npm-launch-forge.md` (367 líneas)
+- `?? docs/projects/candidatos/portfolio-funky-secure.md` (319 líneas, data 0.16.1)
+- `?? docs/projects/candidatos/portfolio-npm-launch-secure.md` (215 líneas)
+- `?? docs/projects/candidatos/gentle-pi-orca-status-portfolio.md` (310 líneas, proyecto nuevo)
+
+Decisiones del dueño (2026-12-18), verbatim en S14, S15 y S16. Orden: T10,
+T11, T13; T12 queda pendiente del asset propio (S8).

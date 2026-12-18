@@ -1,22 +1,19 @@
 // Ficha `funky-secure` en el shape bilingue `ProjectL`.
 //
-// FUENTE UNICA: docs/projects/drafts/portfolio-funky-ai/funky-secure.md (el
-// borrador del producto, en ingles) mas la mencion de legacy que ya vive en
-// `data/projects/funky-ai.ts` (`detail.solution` y `architecture`). La hoja ES
-// ordena y traduce ese material; la `en` va al lado. No se reescribe la ficha
-// del hub (S6).
+// FUENTE: docs/projects/candidatos/portfolio-funky-secure.md (producto,
+// reglas, arquitectura y filosofia) y portfolio-npm-launch-secure.md (0.16.1
+// publicada el 2026-12-16 y su cadena de publicacion). Toda cifra, version,
+// fecha, URL y licencia sale de esos dos documentos (S9).
 //
-// SIN CIFRAS (S9): el borrador solo trae un "~30% reduction" que el propio
-// documento firma como "author estimate ... not externally benchmarked". Una
-// estimacion del autor no es una medicion, asi que `detail.metrics` va VACIO.
-// Las cifras que si aparecen en el copy (las 72 h de cuarentena y las 7 claves
-// de la politica) son valores documentados del estandar, no estimaciones.
+// `funky-secure@0.16.1` esta publicado y `latest` en npm desde el 2026-12-16,
+// asi que `status` vuelve al default explicitado (`active`) y no lleva sello de
+// `pre-release`.
 //
-// SIN `home` (S2): secure vive en el catalogo y no en la home. La media es el
-// diagrama de la auditoria de cadena de suministro, dibujado para esta ficha; no
-// es una captura del producto y no reusa nada del hub (S7).
+// SIN `home` (S2): secure vive en el catalogo y no en la home. `lineage` se
+// mantiene en `funky-ai` (S8). La media es un diagrama propio de esta ficha,
+// no una captura reusada del hub (S7).
 
-import { MEDIA_FIT_CONTAIN, type ProjectL } from "./types";
+import { MEDIA_FIT_CONTAIN, linkLabelCode, type ProjectL } from "./types";
 
 export const funkySecure: ProjectL = {
   id: "funky-secure",
@@ -28,118 +25,206 @@ export const funkySecure: ProjectL = {
   category: {
     // Categoria propia: no hereda "AI Engineering" porque el producto cuida la
     // cadena de suministro de dependencias, no el flujo de IA.
-    es: "Dev Tools / Seguridad de dependencias",
-    en: "Dev Tools / Dependency Security",
+    es: "Dev Tools / Seguridad de la cadena de suministro",
+    en: "Dev Tools / Supply Chain Security",
   },
   hook: {
-    es: "CLI que endurece la postura de dependencias de un repo pnpm: doctor diagnostica sin escribir nada, init aplica el estándar de forma idempotente y check es un gate de CI que falla cerrado.",
-    en: "CLI that hardens the dependency posture of a pnpm repository: doctor diagnoses without writing anything, init applies the standard idempotently and check is a CI gate that fails closed.",
+    es: "CLI que audita e inicializa la postura de supply chain de un repositorio Node/pnpm: trece reglas estáticas, un veredicto y un plan ejecutable; no instala, no usa la red y no escribe salvo que se lo pidan.",
+    en: "CLI that audits and initializes the supply-chain posture of a Node/pnpm repository: thirteen static rules, a verdict and an executable plan; it does not install, does not use the network and writes nothing unless asked.",
   },
   metric: {
-    es: "Diagnóstico, política idempotente y gate de CI para dependencias pnpm",
-    en: "Diagnostics, idempotent policy and a CI gate for pnpm dependencies",
+    es: "Trece reglas estáticas, un veredicto y un plan ejecutable",
+    en: "Thirteen static rules, a verdict and an executable plan",
   },
   // Stack names: no se traducen.
   tags: ["Node.js", "TypeScript", "CLI", "pnpm"],
   image: "/images/projects/funky-secure/main.jpg",
   imageAlt: {
-    es: "Diagrama de la auditoria de cadena de suministro de funky-secure: las fuentes que lee, las reglas sin estado, el veredicto y el plan de hallazgos",
-    en: "Diagram of the funky-secure supply-chain audit: the sources it reads, the stateless rules, the verdict and the findings plan",
+    es: "Diagrama del auditor de supply chain de funky-secure: las fuentes que lee, las trece reglas estáticas, el veredicto y el plan de hallazgos",
+    en: "Diagram of the funky-secure supply-chain auditor: the sources it reads, the thirteen static rules, the verdict and the findings plan",
   },
   // La media es un diagrama con texto legible, no una captura: recortarla corta
   // el titulo a mitad de palabra. `contain` la muestra entera, sin recortar.
   mediaFit: MEDIA_FIT_CONTAIN,
-  status: "pre-release",
+  // Publicado: `funky-secure@0.16.1` es `latest` en npm desde el 2026-12-16.
+  status: "active",
   lineage: "funky-ai",
-  links: [],
+  links: [
+    {
+      label: linkLabelCode,
+      kind: "code",
+      url: "https://github.com/MaxGB23/funky-secure",
+      external: true,
+    },
+    {
+      // Sin `kind`: no es un demo ni un landing, y un kind desconocido cae al
+      // icono generico de enlace externo (project-detail, `linkIcon`).
+      label: { es: "Ver en npm", en: "View on npm" },
+      url: "https://www.npmjs.com/package/funky-secure",
+      external: true,
+    },
+  ],
   detail: {
     headline: {
-      es: "Las dependencias se endurecen antes de instalar, no después de auditar",
-      en: "Dependencies get hardened before installing, not after auditing",
+      es: "La seguridad se demuestra con lo que es imposible hacer",
+      en: "Security is proven by what is impossible to do",
     },
     summary: {
-      es: "funky secure endurece la postura de dependencias de un repositorio pnpm con tres comandos: doctor diagnostica el estado sin escribir nada y recomienda el comando exacto; init aplica el estándar de forma idempotente, o sea que se puede volver a correr sin daño; y check es un gate de cumplimiento listo para CI que falla cerrado si una sonda no puede verificar el estado. La filosofía es defensa en profundidad centrada en la persona: una capa global mínima en la máquina del usuario, que solo contiene lo que ningún repo querría desactivar, y el estándar completo aplicado de forma uniforme por repo, con la línea base de hooks vigilada por drift.",
+      es: "funky-secure es un auditor de supply chain para repositorios Node: trece reglas estáticas que responden una sola pregunta — ¿este repositorio y la máquina que lo construye están configurados como decidimos, y si no, qué hago exactamente ahora? Cada regla es una función pura sobre hechos recolectados; un dato faltante degrada a `skip`, nunca a `pass`. El CLI no instala, no consulta la red, no resuelve versiones y no escribe durante un scan. Los siete comandos son `start`, `scan`, `init`, `pin`, `migrate`, `explain` y `skill`; `init`, `pin` y `migrate` solo escriben al repositorio con `--apply` después de mostrar un plan, y `skill --install` es la única escritura externa. La publicación también es parte del producto: el pipeline solo puede encolar un candidato y un humano con 2FA revisa el tarball y aprueba. La release `0.16.1` se publicó el 2026-12-16 y es `latest` en npm.",
       // La copia ES no lleva pares `**`: el EN tampoco los inventa (docs/i18n.md:25).
-      en: "funky secure hardens the dependency posture of a pnpm repository with three commands: doctor diagnoses the state without writing anything and recommends the exact command; init applies the standard idempotently, meaning it can be re-run safely; and check is a CI-ready compliance gate that fails closed when a probe cannot verify the state. The philosophy is defense-in-depth centered on the person: a minimal global layer on the user's machine, containing only what no repository would ever want to turn off, plus the full standard applied uniformly per repo, with the hook baseline watched for drift.",
+      en: "funky-secure is a supply-chain auditor for Node repositories: thirteen static rules that answer a single question — are this repository and the machine that builds it configured the way we decided, and if not, what exactly do I do now? Each rule is a pure function over collected facts; a missing fact degrades to `skip`, never to `pass`. The CLI does not install, does not query the network, does not resolve versions and does not write during a scan. The seven commands are `start`, `scan`, `init`, `pin`, `migrate`, `explain` and `skill`; `init`, `pin` and `migrate` only write to the repository with `--apply` after showing a plan, and `skill --install` is the only external write. Publishing is part of the product too: the pipeline can only enqueue a candidate and a human with 2FA reviews the tarball and approves. Release `0.16.1` was published on 2026-12-16 and is `latest` on npm.",
     },
-    // Vacio a proposito: el borrador no trae una cifra medida (ver cabecera).
-    metrics: [],
+    // metrics[0] = metrica RAIZ del detail (nodo raiz de la topologia).
+    metrics: [
+      {
+        value: {
+          es: "13 reglas",
+          en: "13 rules",
+        },
+        label: {
+          es: "estáticas, cada una atada a un ataque concreto",
+          en: "static, each tied to a concrete attack",
+        },
+      },
+      {
+        value: {
+          es: ">1.170",
+          en: ">1,170",
+        },
+        label: {
+          es: "commits medidos contra el repositorio",
+          en: "commits measured against the repository",
+        },
+      },
+      {
+        value: {
+          es: "1.223",
+          en: "1,223",
+        },
+        label: {
+          es: "casos pasan en la última corrida completa (9 omitidos, 0 fallan)",
+          en: "cases pass in the last full run (9 skipped, 0 fail)",
+        },
+      },
+      {
+        value: {
+          es: "83 archivos",
+          en: "83 files",
+        },
+        label: {
+          es: "en el artefacto medido de la 0.16.0: 410.304 B empaquetados / 1.032.303 B desempaquetados",
+          en: "in the measured 0.16.0 artifact: 410,304 B packed / 1,032,303 B unpacked",
+        },
+      },
+      {
+        value: {
+          es: "0",
+          en: "0",
+        },
+        label: {
+          es: "dependencias de runtime y de desarrollo",
+          en: "runtime and development dependencies",
+        },
+      },
+      {
+        value: {
+          es: "10 repositorios",
+          en: "10 repositories",
+        },
+        label: {
+          es: "reales clonados y escaneados sin tocar un byte",
+          en: "real ones cloned and scanned without touching a byte",
+        },
+      },
+    ],
     problem: {
-      es: "Los ataques a la cadena de suministro no se llevan código: se llevan credenciales, y lo hacen en el momento de instalar. Los scripts de ciclo de vida de una dependencia corren al ejecutar `pnpm install`, justo en la ventana que `npm audit` no cubre, porque cuando se audita el script ya se ejecutó. Las versiones recién publicadas son la ventana clásica de infección, y un secreto commiteado es la fuga de credenciales que ni siquiera necesita un paquete malicioso.",
-      en: "Supply-chain attacks do not steal code: they steal credentials, and they do it at install time. A dependency's lifecycle scripts run the moment you run `pnpm install`, exactly in the window `npm audit` does not cover, because by the time you audit the script has already run. Freshly published versions are the classic infection window, and a committed secret is the credential leak that does not even need a malicious package.",
+      es: "La cadena de suministro ya no se rompe solo en el código que escribimos: se rompe en la configuración que decide qué código corre, con qué permisos y desde dónde. Hay tres maneras de entrar. La ruta de instalación: un gusano como Shai-Hulud comprometió cuentas de npm y llegó a más de 500 paquetes afectados reportados por CISA en septiembre de 2025; `npm audit` mira demasiado tarde, cuando el script de lifecycle ya se ejecutó. La ruta del pipeline: la campaña Megalodon empujó workflows maliciosos a más de 5.500 repositorios en menos de seis horas en mayo de 2026. Y la credencial robada: una página de phishing cosechó el login de un mantenedor de npm y publicó 18 paquetes, entre ellos `chalk`, `debug` y `ansi-styles`. En la era de la IA el volumen de dependencias, workflows y cambios generados por agentes crece más rápido que la revisión humana, y una defensa que nadie verifica deja de funcionar en silencio.",
+      en: "The software supply chain no longer breaks only in the code we write: it breaks in the configuration that decides which code runs, with which permissions and from where. There are three ways in. The install route: a worm like Shai-Hulud compromised npm accounts and reached more than 500 affected packages reported by CISA in September 2025; `npm audit` looks too late, once the lifecycle script has already run. The pipeline route: the Megalodon campaign pushed malicious workflows to more than 5,500 repositories in under six hours in May 2026. And the stolen credential: a phishing page harvested an npm maintainer's login and published 18 packages, including `chalk`, `debug` and `ansi-styles`. In the age of AI the volume of dependencies, workflows and agent-generated changes grows faster than human review, and a defense nobody verifies silently stops working.",
     },
     role: [
       {
-        es: "Escribí los tres comandos y su separación de responsabilidades: `doctor` no escribe nada, `init` es idempotente y `check` es un gate que falla cerrado.",
-        en: "Wrote the three commands and their separation of duties: `doctor` writes nothing, `init` is idempotent and `check` is a gate that fails closed.",
+        es: "Escribí el auditor con una arquitectura de cuatro capas en una sola dirección —targets, collectors, reglas puras y reporte— y el catálogo de trece reglas como única fuente de verdad.",
+        en: "Wrote the auditor with a four-layer architecture in one direction —targets, collectors, pure rules and reporting— and the thirteen-rule catalog as the single source of truth.",
       },
       {
-        es: "Implementé la verificación conductual de la cuarentena: en lugar de confiar en la introspección de configuración, la sonda comprueba si el resolver realmente rechaza versiones inmaduras.",
-        en: "Implemented behavioral quarantine verification: instead of trusting configuration introspection, the probe checks whether the resolver actually rejects immature versions.",
+        es: "Implementé el contrato JSON determinista (orden fijo scope, target, rule, path y line; NFC y sin timestamp por defecto) y los cuatro códigos de salida para personas, CI y agentes.",
+        en: "Implemented the deterministic JSON contract (fixed order scope, target, rule, path and line; NFC and no timestamp by default) and the four exit codes for people, CI and agents.",
       },
       {
-        es: "Construí el merge de la política preservando claves, comentarios y `packages:` existentes: un valor en conflicto se conserva y se reporta, nunca se pisa.",
-        en: "Built the policy merge so existing keys, comments and `packages:` are preserved: a conflicting value is kept and reported, never overwritten.",
+        es: "Construí la cadena de publicación que solo encola: trusted publisher solo para `npm stage publish`, `id-token: write` en un único workflow y cero tokens, secretos o `.npmrc`.",
+        en: "Built the stage-only publishing chain: trusted publisher limited to `npm stage publish`, `id-token: write` in a single workflow and zero tokens, secrets or `.npmrc`.",
       },
       {
-        es: "Diseñé el gate para que reporte violaciones por código y falle cerrado ante un error de sonda, además de exigir una decisión de postura explícita en `init` cuando no hay TTY.",
-        en: "Designed the gate to report violations by code and to fail closed on a probe failure, plus to require an explicit posture choice in `init` when there is no TTY.",
+        es: "Llevé la verificación al producto: seis fixtures golden byte a byte con su gate de drift, el contrato de documentación de 22 casos, pruebas de efecto con hash del árbol antes y después, mutaciones y `pack-smoke.js` instalando el tarball en un consumidor vacío.",
+        en: "Brought verification into the product: six byte-for-byte golden fixtures with their drift gate, the 22-case documentation contract, effect tests with tree hashes before and after, mutations and `pack-smoke.js` installing the tarball in an empty consumer.",
+      },
+      {
+        es: "Convertí cada fallo de publicación en un test, un guard o una regla del runbook: el reporte que falló tras stagear, el `E401` de un paquete inexistente, las 24 horas del registro, `npm pack --json` de npm 12, `ignore-scripts=true` saltando el gate y el `drift` verde tapando un `ci` rojo.",
+        en: "Turned every publishing failure into a test, a guard or a runbook rule: the report that failed after staging, the `E401` from a nonexistent package, the registry's 24-hour wait, npm 12's `npm pack --json`, `ignore-scripts=true` skipping the gate and a green `drift` hiding a red `ci`.",
       },
     ],
     solution: [
       {
         // Cada `**Label**` abre y cierra aqui, igual que en el ES.
-        es: "**doctor, diagnóstico de solo lectura** — detecta la versión activa de pnpm de forma conductual, el estado de la cuarentena, instalaciones duplicadas en el PATH y señales del repo como rangos flotantes, `.env*` rastreados por git o drift en la línea base de hooks; después recomienda el comando exacto.",
-        en: "**doctor, read-only diagnostics** — detects the active pnpm version behaviorally, the quarantine status, duplicate installs on PATH and repo signals such as floating ranges, `.env*` tracked by git or drift in the hook baseline; then it recommends the exact command.",
+        es: "**Trece reglas estáticas** — cada regla es una función pura sobre hechos recolectados; ninguna lee los hallazgos de otra, ninguna hace I/O y ninguna convierte una ausencia en `PASS`: un dato faltante degrada a `skip`. El catálogo cubre `package-manager-pin`, `lockfile-committed`, `foreign-lockfile`, `quarantine`, `exact-versions`, `env-not-tracked`, `sensitive-ignored`, `actions-pinned-sha`, `no-bot-auto-merge`, `ci-no-safety-overrides`, `pull-request-target`, `workflow-permissions` y `workflow-run-artifact`.",
+        en: "**Thirteen static rules** — each rule is a pure function over collected facts; none reads another's findings, none does I/O and none turns an absence of data into a `PASS`: a missing fact degrades to `skip`. The catalog covers `package-manager-pin`, `lockfile-committed`, `foreign-lockfile`, `quarantine`, `exact-versions`, `env-not-tracked`, `sensitive-ignored`, `actions-pinned-sha`, `no-bot-auto-merge`, `ci-no-safety-overrides`, `pull-request-target`, `workflow-permissions` and `workflow-run-artifact`.",
       },
       {
-        es: "**init, estándar idempotente** — fusiona la semilla de postura de 7 claves en `pnpm-workspace.yaml`, agrega el bloque de gestor de paquetes a `AGENTS.md` detrás de un marcador sin duplicar contenido, guarda la línea base de hooks, ignora `.funky/` y fija `packageManager`.",
-        en: "**init, idempotent standard** — merges the 7-key posture seed into `pnpm-workspace.yaml`, appends the package-manager block to `AGENTS.md` behind a marker without duplicating content, snapshots the hook baseline, ignores `.funky/` and pins `packageManager`.",
+        es: "**Se niega a ser instalador, red o escritura silenciosa** — ningún comando ejecuta `pnpm install`, un lifecycle script ni un build; no consulta la red, no resuelve versiones, no tiene estado, caché, base de datos, `.funky/` ni daemon. Solo `init --apply`, `pin --apply` y `migrate --apply` escriben en el repositorio, después de mostrar un plan y sin pisar un conflicto; `skill --install` es la única escritura externa y un scan nunca escribe.",
+        en: "**Refuses to be an installer, a network client or a silent writer** — no command runs `pnpm install`, a lifecycle script or a build; it does not query the network, does not resolve versions and has no state, cache, database, `.funky/` or daemon. Only `init --apply`, `pin --apply` and `migrate --apply` write to the repository, after showing a plan and without overwriting a conflict; `skill --install` is the only external write and a scan never writes.",
       },
       {
-        es: "**check, gate de CI que falla cerrado** — reporta violaciones por código (`missing-lockfile`, `floating-ranges`, `quarantine-inactive`, `env-tracked`, `hook-drift` y el resto) y devuelve 0 o 1; si una sonda no puede verificar el estado, falla cerrado en lugar de aprobar.",
-        en: "**check, a CI gate that fails closed** — reports violations by code (`missing-lockfile`, `floating-ranges`, `quarantine-inactive`, `env-tracked`, `hook-drift` and the rest) and returns 0 or 1; if a probe cannot verify the state, it fails closed instead of passing.",
+        es: "**Siete comandos y un contrato para personas, CI y agentes** — `start`, `scan`, `init`, `pin`, `migrate`, `explain` y `skill`; `explain <regla>` imprime fricción, severidad, pregunta, detección, evidencia, remediación, límites y página. El JSON versionado y determinista ordena por scope, target, rule, path y line, usa NFC y no lleva timestamp por defecto; los códigos de salida son `0`, `1`, `2` y `3`, y `--require-verified` convierte un `skip` en fallo cuando el consumidor lo decide.",
+        en: "**Seven commands and a contract for people, CI and agents** — `start`, `scan`, `init`, `pin`, `migrate`, `explain` and `skill`; `explain <rule>` prints friction, severity, question, detection, evidence, remediation, limits and page. The versioned, deterministic JSON orders by scope, target, rule, path and line, uses NFC and carries no timestamp by default; exit codes are `0`, `1`, `2` and `3`, and `--require-verified` turns a `skip` into a failure when the consumer decides so.",
       },
       {
-        es: "**Dos planos de defensa** — la única capa global permitida es la que ningún repo querría desactivar, y todo lo que un repo podría querer sobrescribir vive por repo. Un mandato global se termina puenteando y entonces no protege a nadie.",
-        en: "**Two planes of defense** — the only permitted global layer is the one no repository would ever want to turn off, and anything a repo might want to override lives per repo. A global mandate ends up bypassed and then protects nobody.",
+        es: "**La publicación es parte del producto** — el trusted publisher solo concede `npm stage publish`, el CI encola un candidato y un humano con 2FA revisa el tarball y aprueba. El workflow fija `npm@11.21.3` y un `drift` nocturno corre con `npm@latest` y `pnpm@latest`; `prepublishOnly` ejecuta la suite, self-scan con `--fail-on warn`, `release-guard.js`, `pack-guard.js` con techos medidos y `pack-smoke.js`.",
+        en: "**Publishing is part of the product** — the trusted publisher only grants `npm stage publish`, CI enqueues a candidate and a human with 2FA reviews the tarball and approves. The workflow pins `npm@11.21.3` and a nightly `drift` runs with `npm@latest` and `pnpm@latest`; `prepublishOnly` runs the suite, self-scan with `--fail-on warn`, `release-guard.js`, `pack-guard.js` with measured caps and `pack-smoke.js`.",
       },
       {
-        es: "**Nunca mutar la máquina del usuario** — el CLI diagnostica, recomienda el comando exacto y verifica que se aplicó; jamás fija variables de entorno ni configuración global, para no ampliar su propia superficie de ataque.",
-        en: "**Never mutate the user's machine** — the CLI diagnoses, recommends the exact command and verifies it was applied; it never sets environment variables or global configuration, so it does not widen its own attack surface.",
+        es: "**Evidencia medida y fallos públicos** — diez repositorios reales clonados y escaneados con hash del árbol antes y después; 6.411 archivos en 0,38 s y 79 MB de RSS; 206 rangos flotantes en `shadcn-ui/ui` con cero desincronizaciones sobre 245 especificadores; 121 archivos de workflow medidos, con tres workflows reales fallando. Tres rondas de campo a ciegas (11 sesiones) y una ronda adversaria de 19 directorios y 80 comandos encontraron siete defectos que se volvieron RFC 0027; la procedencia prueba origen y build, no que el código sea seguro.",
+        en: "**Measured evidence and public failures** — ten real repositories cloned and scanned with tree hashes before and after; 6,411 files in 0.38 s and 79 MB of RSS; 206 floating ranges in `shadcn-ui/ui` with zero desynchronizations over 245 specifiers; 121 workflow files measured, with three real workflows failing. Three blind field rounds (11 sessions) and an adversarial round of 19 directories and 80 commands found seven defects that became RFC 0027; provenance proves origin and build, not that the code is secure.",
       },
     ],
     stack: [
       {
-        es: "Entorno de ejecución: Node.js",
-        en: "Runtime: Node.js",
+        es: "Entorno de ejecución: Node.js 22+",
+        en: "Runtime: Node.js 22+",
       },
       {
         es: "Lenguaje: TypeScript",
         en: "Language: TypeScript",
       },
       {
+        es: "Gestor de paquetes: pnpm",
+        en: "Package manager: pnpm",
+      },
+      {
+        es: "Dependencias de runtime: 0",
+        en: "Runtime dependencies: 0",
+      },
+      {
+        es: "Dependencias de desarrollo: 0",
+        en: "Development dependencies: 0",
+      },
+      {
+        es: "Licencia: MIT",
+        en: "License: MIT",
+      },
+      {
         es: "Superficie: CLI sin interfaz gráfica",
         en: "Surface: CLI with no graphical interface",
       },
       {
-        es: "Gestor de paquetes: pnpm (estándar asumido)",
-        en: "Package manager: pnpm (the assumed standard)",
-      },
-      {
-        es: "Política: `pnpm-workspace.yaml` con postura de 7 claves",
-        en: "Policy: `pnpm-workspace.yaml` with the 7-key posture",
-      },
-      {
-        es: "Estado local: `.funky/secure-state.json` (línea base de hooks)",
-        en: "Local state: `.funky/secure-state.json` (hook baseline)",
+        es: "Contrato: JSON versionado y determinista con cuatro códigos de salida",
+        en: "Contract: versioned, deterministic JSON with four exit codes",
       },
     ],
     // Sin captura propia todavia: el fallback de la ficha es render-safe.
     gallery: [],
     cta: {
-      es: "¿Tu repositorio instala dependencias nuevas sin cuarentena y sin un gate que verifique la postura antes del merge?",
-      en: "Does your repository install fresh dependencies without a quarantine and without a gate checking the posture before merge?",
+      es: "¿Tu repositorio y la máquina que lo construye están configurados como decidiste, y si no, qué haces exactamente ahora?",
+      en: "Are your repository and the machine that builds it configured the way you decided, and if not, what exactly do you do now?",
     },
   },
 };
