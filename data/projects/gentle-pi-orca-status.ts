@@ -4,8 +4,8 @@
 // Ese MD es INPUT del worktree y no se commitea (S16): esta ficha es la unica
 // copia versionada de su data. Toda cifra, version, fecha, URL y licencia sale
 // del MD (S9); lo que el MD no publica no se escribe. El MD fechan `0.1.0` el
-// 2026-12-15 y no da fecha para `0.2.0`, asi que la release se nombra por
-// version y sin fecha inventada.
+// 2026-12-15; la fecha de `0.2.0` (2026-12-16) la confirmo el dueno con el
+// historial de GitHub: commit `chore(release): 0.2.0` del 16 dic 2026.
 //
 // SIN `home` (S14): el dueno decidio que el proyecto quede fuera de la home y
 // listado solo en el catalogo, con la decision de reemplazo aun pendiente. No
@@ -175,8 +175,8 @@ export const gentlePiOrcaStatus: ProjectL = {
         en: "**Observable verification, not screenshots** — Orca writes every agent status into its own SQLite database, so RED is a row with `state: \"done\"` and a subagent still running, and GREEN is a non-terminal state with `agentType: \"gentle-shell\"` intact. The database proves what Orca stored; the probe extension proves what the terminal received.",
       },
       {
-        es: "**Publicación sin credenciales permanentes** — el workflow de release solo encola candidatos, comprueba que el tag iguale la versión del manifiesto, verifica el conjunto empaquetado de ocho archivos y elige el dist-tag; no tiene token de npm y una persona aprueba bajo 2FA. La release `0.2.0` salió por esa cadena y `0.1.0` se publicó el 2026-12-15.",
-        en: "**Publishing with no permanent credentials** — the release workflow only stages candidates, checks that the tag equals the manifest version, verifies the packed set of eight files and picks the dist-tag; it holds no npm token and a human approves under 2FA. Release `0.2.0` shipped through that chain and `0.1.0` was published on 2026-12-15.",
+        es: "**Publicación sin credenciales permanentes** — el workflow de release solo encola candidatos, comprueba que el tag iguale la versión del manifiesto, verifica el conjunto empaquetado de ocho archivos y elige el dist-tag; no tiene token de npm y una persona aprueba bajo 2FA. La release `0.2.0` salió por esa cadena el 2026-12-16 y `0.1.0` se publicó el 2026-12-15.",
+        en: "**Publishing with no permanent credentials** — the release workflow only stages candidates, checks that the tag equals the manifest version, verifies the packed set of eight files and picks the dist-tag; it holds no npm token and a human approves under 2FA. Release `0.2.0` shipped through that chain on 2026-12-16 and `0.1.0` was published on 2026-12-15.",
       },
       {
         es: "**Lo que deliberadamente no hace** — no agrega un quinto estado, no escribe un estado directamente, no persiste historial de jobs, no requiere demonio y no toca otra terminal. El piso de `gentle-pi` `5.1.0` se declara pero no se puede imponer, porque pi no instala peers: un host con una versión anterior carga como un no-op silencioso, y el README lo dice.",
