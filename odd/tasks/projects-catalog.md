@@ -300,7 +300,7 @@ cambian con esta data quedan fuera del índice; no se commitean ni se borran.
 - T9 — Navbar route-aware: `#proyectos` en `/`, `/proyectos` en `/proyectos`, con el ítem marcado como actual · S5 · inline · commit: —
 - T10 — Data funky-forge 0.4.0 en `data/projects/funky-forge.ts` desde `docs/projects/candidatos/portfolio-funky-forge.md` y `portfolio-npm-launch-forge.md` · S8, S9, S15, S16 · worker · commit: `10656b6`
 - T11 — Data funky-secure 0.16.1 en `data/projects/funky-secure.ts` desde `portfolio-funky-secure.md` y `portfolio-npm-launch-secure.md`; `status` `pre-release` → `active` · S8, S9, S15, S16 · worker · commit: `10656b6`
-- T12 — Ficha `gentle-pi-orca-status`: solo catálogo (`home` ausente), sin linaje (no hay ficha padre), `status: "active"`; necesita asset propio antes de existir (S8) · S14, S9 · worker · commit: —
+- T12 — Ficha `gentle-pi-orca-status`: solo catálogo (`home` ausente), sin linaje (no hay ficha padre), `status: "active"`; necesita asset propio antes de existir (S8) · S14, S9 · worker · commit: `6419407`
 - T13 — Re-medir la tabla de entrega de `odd/tasks/projects-catalog-delivery.md` contra `origin/main` en el HEAD con la data nueva, antes de cortar slices · S15 · inline · commit: —
 
 ## Log
