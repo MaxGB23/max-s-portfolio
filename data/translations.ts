@@ -55,6 +55,18 @@ const es = {
   // All projects
   'section.allProjects.title.first': 'Todos los',
   'section.allProjects.title.second': 'Proyectos',
+  'section.allProjects.link': 'Ver todos los proyectos',
+
+  // Catalogue page (/proyectos): solo las etiquetas de grupo. El encabezado de
+  // la pagina reusa las claves de `allProjects` y el grupo del medio reusa su
+  // segunda palabra, asi que aqui no se duplica ese texto. Sin conteos (S3).
+  'section.catalog.group.family': 'Familia Funky AI',
+  'section.catalog.group.earlier': 'Trabajo anterior',
+
+  // Sello de la card del catalogo (T2b): solo dice lo que el contexto no dice.
+  // `pre-release` no se traduce (es el nombre del estado); el destacado si.
+  'section.projects.seal.preRelease': 'pre-release',
+  'section.projects.seal.featured': 'Destacado',
 
   // Products
   'section.products.eyebrow': 'Lo que construyo',
@@ -177,6 +189,16 @@ const en = {
   // All projects
   'section.allProjects.title.first': 'All',
   'section.allProjects.title.second': 'Projects',
+  'section.allProjects.link': 'See all projects',
+
+  // Catalogue page (/proyectos): the page heading reuses `allProjects` and the
+  // middle group reuses its second word, so only the two new labels live here.
+  'section.catalog.group.family': 'Funky AI family',
+  'section.catalog.group.earlier': 'Earlier work',
+
+  // Card seal (T2b): it only says what the context does not say.
+  'section.projects.seal.preRelease': 'pre-release',
+  'section.projects.seal.featured': 'Featured',
 
   // Products
   'section.products.eyebrow': 'What I build',

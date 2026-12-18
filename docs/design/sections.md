@@ -30,6 +30,12 @@ secciones con foto propia usan `px-6 md:px-8 lg:px-12` (tres ladders
 distintas para acercar la foto al borde); el detalle de proyecto usa
 `lg:px-20`.
 
+Ruta de indice (`/proyectos`): monta `Navbar` + `Footer` + `ScrollProgress` y
+usa `Section` dos veces (encabezado y catalogo) con `insetClassName="px-6"`,
+que son los 24px del board. La ficha `/proyectos/[id]` sigue sin navbar ni
+footer: la regla es la funcion (un indice conserva el chrome; una superficie de
+lectura lo esconde), no la profundidad de la ruta.
+
 ## 2. Contrato de ritmo
 
 Fuente unica: `lib/rhythm.ts`. QA espejo: `scripts/rhythm-contract.mjs`.
@@ -39,17 +45,24 @@ Auditoria de separaciones: `scripts/section-spacing.mjs` (9 viewports, toleranci
 - `SECTION_GAP` = `h-24 md:h-32` (96/128px): separacion entre secciones
   top-level, consumida por `components/section-spacing.tsx` como altura del
   spacer de pagina.
-- `SECTION_GAP_Y` = `py-12 md:py-16` (48/64px): padding vertical DENTRO del
-  contenedor interno `#contact-content` de `#contacto`, consumido por
-  `contact-section.tsx` (`innerClassName`). Contacto es la UNICA seccion con
-  padding vertical propio: su cue de llegada (ring inset) se pinta en ese hijo
-  directo, asi que ahi necesita aire. Pintarlo en el shell daria un rectangulo
-  full-bleed. Por eso los dos pares de contacto (`pricing-contact` y
-  `contact-footer`) no llevan wrapper condicional: el ritmo se reparte 50/50
-  entre el spacer de pagina (`SECTION_GAP_HALF`, 48/64px, pasado explicitamente
-  por `app/page.tsx`) y ese padding (48/64px) — los mismos 96/128px visuales
-  entre Pricing<->Contacto y Contacto<->Footer (regla de 2 niveles: shell +
-  primer hijo, la misma que usan el aterrizaje del scroll y la auditoria).
+- `SECTION_GAP_Y` = `py-12 md:py-16` (48/64px): padding vertical DENTRO de un
+  contenedor. Dos consumidores, y los dos reparten su ritmo 50/50 con
+  `SECTION_GAP_HALF`:
+  - `#contact-content` en `#contacto` (`contact-section.tsx`, `innerClassName`).
+    Su cue de llegada (ring inset) se pinta en ese hijo directo, asi que ahi
+    necesita aire; pintarlo en el shell daria un rectangulo full-bleed. Por eso
+    los dos pares de contacto (`pricing-contact` y `contact-footer`) no llevan
+    wrapper condicional: el ritmo se reparte entre el spacer de pagina
+    (`SECTION_GAP_HALF`, 48/64px, pasado explicitamente por `app/page.tsx`) y
+    ese padding — los mismos 96/128px visuales entre Pricing<->Contacto y
+    Contacto<->Footer.
+  - el `Section` del catalogo (`components/projects-catalog.tsx`), que lo lleva
+    en el shell. `/proyectos` no anade pares a `PAGE_SPACER_CLASSES`: monta un
+    `SectionSpacing` con `SECTION_GAP_HALF` entre catalogo y footer, asi que ese
+    borde tambien suma 96/128px.
+
+  Regla de 2 niveles (shell + primer hijo), la misma que usan el aterrizaje del
+  scroll y la auditoria.
 - `FEATURED_GAP` = `gap-12` (48px) y `FEATURED_GAP_LG` =
   `[@media(min-width:1280px)_and_(min-height:900px)]:gap-30` (120px): gap
   vertical entre los bloques apilados de un panel featured (bloque de heading
@@ -81,12 +94,24 @@ pagina, `scripts/section-spacing.mjs` compensa el padding propio de
 `#contacto` (`PADDING_OWNED_PAIRS`) al asertarlos — los valores del contrato
 (`scripts/rhythm-contract.mjs`) no cambiaron.
 
+La ruta `/proyectos` no consume `PAGE_SPACER_CLASSES`: esos seis pares describen
+la home. Su ritmo es el de su board (48/72px bajo los 64px de la navbar), con
+`SECTION_GAP_Y` (48/64px) bajo el titulo y un borde inferior de `SECTION_GAP`
+(96/128px: ese mismo padding mas un `SectionSpacing` con `SECTION_GAP_HALF`).
+El detalle vive en `components-detail.md` 4.5b.
+
 ## 4. Geometria por componente (4.1-4.4)
+
 
 ### 4.1 Navbar (`navbar.tsx`)
 
 - `fixed h-16`; nav interior `max-w-7xl px-6`; links: Inicio `/`, Sobre mi
   `#sobre-mi`, Proyectos `#proyectos`, Precios `#precios`.
+- Ruta y ancla (`resolveHref`): fuera de `/` ninguna ancla existe en el
+  documento, asi que se vuelven absolutas (`/#sobre-mi`, `/#precios`,
+  `/#contacto`) para volver a la home; `#proyectos` se resuelve al catalogo
+  `/proyectos`, que es una ruta y no una seccion. En la home el `href` queda
+  igual que siempre. El CTA de contacto usa el mismo destino (`contactHref`).
 - Con scroll (umbral 20px, `setScrolled(currentY > 20)`): `bg-nav
   backdrop-blur-none md:backdrop-blur-md border-b border-border shadow-sm`.
   OJO: `SCROLL_THRESHOLD = 8` NO es este umbral — alimenta el auto-hide/show del
@@ -124,7 +149,10 @@ pagina, `scripts/section-spacing.mjs` compensa el padding propio de
   ambas ramas (sin `/60` ni 1.5px); estado `hovered` en navbar.tsx, limpiado
   al cerrar el menu mobile. Mismo estilo en desktop y mobile;
   `all-projects` enciende "Proyectos" via `SECTION_ALIAS`; `contacto` y
-  `footer` (sin link en navLinks) no encienden ninguno.
+  `footer` (sin link en navLinks) no encienden ninguno. En una ruta que no es
+  `/` el spy no decide: manda el `pathname`, y `/proyectos` marca "Proyectos"
+  con `aria-current="page"` aunque no observe ninguna seccion; "Inicio" nunca
+  se marca por ruta (en la home lo limpia la hero).
 - Mobile: menu hamburguesa auto-ocultable (`hover:bg-secondary`), links en
   su propio grupo `flex-col gap-3` (12px) con `py-2.5` → target de 44px
   (Apple HIG) y ritmo texto-a-texto de 56px (= el gap-8 historico, decision

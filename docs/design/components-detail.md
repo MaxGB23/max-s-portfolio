@@ -25,18 +25,87 @@
 - Entrada con `Reveal`: UN `Reveal delayEnter` para el heading y UNO para todo
   el grid (sin stagger por card; antes `FadeInStagger` + `FadeInItemFade`). En
   mobile el grid usa `earlyOnMobile`.
-- Fuente de datos: `data/projects.ts` (`getFeaturedProjects`, categorias).
+- Fuente de datos: `data/projects.ts` (`getHomeFeatured`, `getHomeGrid`, `getCatalog`; la selección de la home se declara con `home` en cada ficha, no con un booleano `featured`).
+- Enlace al catalogo: dentro del mismo `Reveal` del grid, `flex justify-center`
+  con la rampa medida contra las secciones vecinas, `pt-6 md:pt-12 lg:pt-14`
+  (24/48/56px). El `pt-8` del board era UNA medida de escritorio: no servia en
+  mobile ni en tablet. Es navegacion, no conversion: texto en
+  `--foreground` con flecha `ArrowRight` de 16px, sin relleno y sin
+  `--accent-purple` (en reposo el morado es jerarquia de encabezado); subrayado
+  solo en hover y `:focus-visible`, y la flecha se desplaza 3px con
+  `motion-reduce` anulado. La etiqueta no lleva conteo.
+
+### 4.5b Catalogo de proyectos (`app/proyectos/page.tsx` + `components/projects-catalog.tsx`)
+
+- Pagina de INDICE: `getCatalog()` completo en tres bloques que calcula
+  `lib/projects-catalog.ts` (familia, activos, `finished`); un grupo vacio no se
+  pinta.
+- Encabezado: `Section as="div"`, `insetClassName="px-6"`, `className="relative
+  pt-28 md:pt-34 text-center"` (navbar fija + los 48/72px del board). Es un `h1`
+  (titulo del documento) con el patron de dos spans de la home, `text-fluid-
+  section`, `gap-2 md:gap-3` y acento `text-purple-accent brightness-110`; las
+  cabeceras de grupo son `h2`.
+- Catalogo: `Section insetClassName="px-6" className={SECTION_GAP_Y}`
+  (`py-12 md:py-16` = 48/64, el mismo par que ya usaba el top; antes el bottom
+  era `pb-16 md:pb-24`, un numero suelto fuera del sistema), y el borde con el
+  footer lo completa `app/proyectos/page.tsx` con un `SectionSpacing` de
+  `SECTION_GAP_HALF` (48/64): total `SECTION_GAP`, 96/128px. Cabecera de grupo `flex items-center gap-3 md:gap-4 mb-5 md:mb-6`
+  con etiqueta `text-fluid-eyebrow` (15px a 375, 19px desde 1588) `font-semibold uppercase tracking-[0.12em]` y regla
+  `flex-1 h-px bg-border`; los dos cortes de grupo miden lo mismo, 48/56/64px
+  (`mt-12 md:mt-14 2xl:mt-16`); el divisor de "Trabajo anterior" con aire extra y
+  `border-t` queda retirado (`DEAD.md`); grid `1/2/3` con `gap-6`.
+- Entrada: `Reveal delayEnter` para el `h1` y cada cabecera, `earlyOnMobile` por
+  grid. Sin movimiento propio, sin metricas vivas (S3), sin chip de estado (T2b)
+  y sin conteos. Monta `Navbar` y `Footer` porque es un indice; la ficha no los
+  monta (4.10).
 
 ### 4.6 ProjectCard (`project-card.tsx`)
 
 - `article h-full bg-card border rounded-2xl overflow-hidden cursor-pointer`
   + hover `hover:-translate-y-1.5 hover:shadow-lg`
   (`duration-300 ease-out`; `shadow-black/8` retirado por codigo muerto en
-  dark mode). Featured: `border-purple-accent/40
-  ring-1 ring-purple-accent/20` en lugar de `border-border`.
+  dark mode). todas las cards usan `border-border`: la pertenencia a la home la dice el sello de estado, no el color.
 - Imagen `aspect-16/10 bg-muted` con scale suave en hover. La imagen se pide
   con `loading="eager"` (no lazy): la politica y sus numeros estan en
-  `motion.md` 3.
+  `motion.md` 3. El fallback de media vacia (gradiente + `category` en mono)
+  sigue intacto cuando `image` esta vacio.
+- **Fit de la media: campo `mediaFit` de la ficha, opt-in por ficha.** Valores
+  `"cover"` y `"contain"`; **ausente = `"cover"`**. Solo lo consume la media de
+  la FICHA (4.10): `contain` existe para el contenido que hay que leer entero
+  (diagramas, infografias con texto) y se dibuja como `object-contain` sobre el
+  `bg-muted`, SIN inset: llena el marco igual que `cover`. El `p-3` (12px) era
+  para una card 4:3 con un diagrama 16:9 dentro, donde el letterbox necesita
+  aire; en la ficha el marco ya es `aspect-video` (16:9), asi que el inset era
+  margen muerto (medido 12px vertical y ~19px horizontal a 1440, ~21px a 390;
+  sin inset, 0px en las cuatro caras) y se leia como marco vacio.
+  **La tarjeta de la grilla no lo mira**: siempre `object-cover`, porque nueve
+  capturas a sangre y dos con marco se leen como dos cards rotas en la misma
+  fila; el recorte del diagrama en la card es aceptable, la ficha es donde se
+  lee completo.
+- **Sello de estado sobre la media** (T2b, boards `09-badge-destacada.html`
+  tratamiento A y `10-destacada-sin-etiqueta.html` specimen 03): pill
+  `absolute top-3 left-3` (12px del borde superior e izquierdo, no 16px: el
+  board 09 lo dibuja en el panel destacado, el 10 sobre la card real de la
+  grilla), `rounded-full px-2.5 py-1 text-[10px] font-bold uppercase
+  leading-[1.6] tracking-[0.1em] text-white` con velo
+  `bg-[rgb(0_0_0_/_0.55)]` + `backdrop-blur-[6px]`, borde
+  `rgb(255 255 255 / .18)` y punto morado de 5px (`bg-purple-accent`,
+  decorativo). Blanco sobre el velo pasa con cualquier imagen: el sello no
+  depende de la media. Nunca dos sellos y nunca un conteo.
+- La regla del sello es una funcion pura, `projectSeal()` en
+  `lib/projects-catalog.ts`, probada en `scripts/projects-catalog-page.test.mjs`
+  sin navegador. Tres casos: `status: "pre-release"` sella `pre-release` y gana
+  aunque la ficha sea destacada; si no, `featured` sella "Destacado"/"Featured"
+  (esas fichas tambien viven en la home y el catalogo es el unico lugar donde
+  eso no es obvio); `finished` y un activo sin superficie destacada no llevan
+  nada - lo terminado ya lo dice el grupo "Trabajo anterior". Etiquetas:
+  `section.projects.seal.preRelease` y `section.projects.seal.featured`.
+- El sello lo enciende el catalogo: `components/projects-catalog.tsx` es el
+  unico consumidor que pasa `status` a la card, asi que la grilla de la home no
+  lo muestra.
+- **La card destacada NO cambia** (`featured-project-panel.tsx`,
+  `featured-projects.tsx`): conserva su pill de categoria y su indice
+  duplicado. El sello es de `ProjectCard`, no de esa superficie.
 - Cuerpo `p-5`: h3 `text-fluid-card-title font-semibold capitalize`; desc
   `text-fluid-card-desc text-muted-foreground line-clamp-3 max-h-[4.875em]`;
   chip metrica (etiqueta degradada `text-foreground/60`, excepcion acotada);
@@ -77,7 +146,7 @@
 
 - `Section#contacto` con `insetClassName="px-6"`, `innerId="contact-content"` e
   `innerClassName={`max-w-6xl ${SECTION_GAP_Y}`}` — el padding vertical propio
-  (unica seccion con `py`, el ring de llegada necesita aire) vive en el
+  (el ring de llegada necesita aire) vive en el
   contenedor interno, que es donde se pinta el cue: el ring queda como un panel
   `max-w-6xl` centrado en vez de un rectangulo full-bleed.
 - Badge "Disponible para proyectos": pill `border-purple-accent/25
@@ -188,11 +257,19 @@ margen vertical. Badge `px-3.5 py-1 text-xs 2xl:text-sm`: el `py-1` es
   deduplicar uno contra otro.
 - Visual principal: `max-w-5xl aspect-video rounded-3xl` con glow suave. La
   imagen sale de `detail.visual?.src ?? project.image` — `visual` es la portada
-  propia del detail y es opcional; sin ella cae a la imagen de la card.
+  propia del detail y es opcional; sin ella cae a la imagen de la card. El fit
+  es el `mediaFit` de la ficha (4.6): `contain` = `object-contain` (sin inset)
+  dentro del `aspect-video` y del fondo existentes, `cover` (default) queda
+  igual que antes. Un diagrama 16:9 entra entero porque el marco tambien es
+  16:9: no hay margen visible entre la imagen y el borde redondeado, que es lo
+  que hace que las tres fichas se lean igual.
 - Links: `variant="inverted"` tamaños `lg` (excepcion al tamano default md).
 - Editorial: `max-w-3xl` con `text-base 2xl:text-lg` (`2xl:text-lg` por
   pantallas ultra-anchas), `leading-relaxed`, hoja de ruta en codigo.
 - Galeria: grid `1/2/3` con `gap-4`; imagenes con `data-tag`? para lightbox.
+  El thumbnail respeta el `mediaFit` de la ficha (4.6), con su `bg-muted` como
+  superficie para el caso `contain`; el visor ya es `object-contain` siempre,
+  asi que la imagen ampliada nunca se recorta en ninguno de los dos modos.
 - CTA final: banda `rounded-3xl border-purple-accent/30 bg-purple-accent/5
   px-6 py-12 md:p-14` con `Volver a proyectos` primary md.
 - Lightbox: `z-[70] bg-black/90`, overlay `touch-pan-y select-none`
