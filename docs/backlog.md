@@ -53,3 +53,38 @@ justamente los videojuegos). El eje actual mezcla linaje y estado.
 **Criterio de cierre de este ítem**: se elige una dirección, se escribe el RFC
 en `docs/rfcs/` y se implementa con ese RFC aprobado. Hasta entonces, el
 agrupamiento no se toca.
+
+## 2. Títulos de las fichas nuevas: mínimo dos palabras
+
+En el detalle, el título se pinta con la última palabra en acento (estilo de
+`Funky AI`), porque el componente parte el texto por espacios. `funky-forge`
+(un solo token con guion) y `funky secure` no cumplen el mínimo de dos palabras:
+`funky-forge` pinta todo el título en morado y `funky secure` queda en
+minúsculas. Candidatos: `Funky Forge`, `Funky Secure`. Revisar que ningún otro
+título quede en un solo token. Decidir si el título admite guion o se normaliza
+a palabras separadas.
+
+## 3. Grafos de arquitectura: calidad visual
+
+Los grafos de la pestaña "Grafo Arquitectura" (tarjetas planas en árbol: raíz y
+hijos numerados 01–04) se ven pobres. El dueño pidió mejorarlos. Ideas:
+representar flujos o capas para Forge y Secure (son pipelines, no árboles),
+conectores con dirección, mejor jerarquía tipográfica y evaluar traer SVGs para
+el grafo. Pregunta abierta: si `NodeL` (`name` / `description` / `children`)
+alcanza o necesita una forma de flujo/orden.
+
+## 4. Iconos de stack (brands) faltantes
+
+`StackIcon` cae a las dos primeras letras del tag cuando no está en
+`brandSlug` (`components/icons/stack-icon.tsx`): hoy se ve "PI", "OR", "GE" en
+`gentle-pi-orca-status` y faltan JSDoc y Markdown en `funky-forge`. Para sumar
+uno: SVG fuente en `public/brands/`, `pnpm icons:build` (rasteriza a WebP y
+actualiza el ledger `scripts/brand-icons.manifest.json`) y entrada en
+`brandSlug`. Falta decidir el origen y la licencia de los logos de pi, Orca y
+gentle-shell (no están en Simple Icons).
+
+## 5. `Orca Status`: mencionar que es para gentle-shell
+
+La ficha debe decir que es para gentle-shell; hoy el hook habla de "extensión
+de pi" y gentle-shell solo aparece como tag. Decidir si va en el hook, en
+`category` o en el título.
