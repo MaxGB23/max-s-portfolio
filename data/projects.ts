@@ -20,6 +20,7 @@ import { oneClickTi } from "./projects/one-click-ti";
 import { autoshop } from "./projects/autoshop";
 import { colorHighlightV2 } from "./projects/color-highlight-v2";
 import { funkyTheme } from "./projects/funky-theme";
+import { gentlePiOrcaStatus } from "./projects/gentle-pi-orca-status";
 
 export type {
   ProjectL,
@@ -62,6 +63,8 @@ export const projects: ProjectL[] = [
   autoshop,
   colorHighlightV2,
   funkyTheme,
+  // Solo catalogo: sin `home`, la decision de home sigue pendiente (S14).
+  gentlePiOrcaStatus,
 ];
 
 export function getProjectById(id: string): ProjectL | undefined {

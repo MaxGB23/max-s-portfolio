@@ -29,6 +29,7 @@ Atajo de lectura para no abrir `projects.ts` ni los candidatos. No es canon: el 
 | Funky AI | CLI modular con 10 comandos para planificar y endurecer proyectos | Node.js, TypeScript, CLI, Vitest, pnpm | 443 tests en verde |
 | Funky Forge | CLI que convierte una idea difusa en plan con arquitectura costeada | Node.js, JavaScript, CLI, pnpm, Markdown | 42 archivos y 376 tests en `0.4.0` (16 dic 2026) |
 | Funky Secure | CLI que endurece la postura de dependencias de un repo pnpm | Node.js, TypeScript, CLI, pnpm | 13 reglas estáticas, un veredicto y un plan (`0.16.1`) |
+| gentle-pi-orca-status | Extensión de pi que corrige la fila de agente de Orca mientras queda trabajo pendiente | TypeScript, Node.js, pi, Orca, gentle-shell | 97 tests en 7 suites y 0 dependencias de runtime (`0.2.0`) |
 | Grinchmas Kart | Kart racing 3D con IA rival y físicas arcade | Unity, C#, Blender, ML-Agents | IA rival con Reinforcement Learning |
 | Cumyxel 2D | Plataformero pixel-art con gameplay escrito desde cero | Unity, C#, Blender | Premio Mejor Videojuego Expo Proyectos 2024 |
 | One Click Ti — PWA | App instalable con catálogo, leads y panel de gestión | Laravel, Vue 3, Inertia.js, MySQL, PHP | 5 módulos CRUD + 4 meses de soporte |

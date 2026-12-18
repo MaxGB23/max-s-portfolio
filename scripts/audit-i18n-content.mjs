@@ -108,6 +108,7 @@ const IDENTICAL_OK = new Set([
   "funky-forge",
   "funkygram",
   "funky secure",
+  "gentle-pi-orca-status",
   "Cross-editor: Zed",
   "SDD framework",
   // -- Categorias: terminos del sector ya en ingles (no inventar jerga)
@@ -138,6 +139,7 @@ const IDENTICAL_OK = new Set([
   "100%",
   "-40%",
   "~80%",
+  "97",
   "97.45%",
   "6.8k",
   "191/30d",

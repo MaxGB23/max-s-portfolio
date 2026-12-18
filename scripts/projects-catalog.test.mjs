@@ -150,23 +150,26 @@ test('ninguna ficha declara status: "pre-release"', () => {
 
 /**
  * Fichas que NO declaran `home`: viven solo en el catalogo, nunca en la home
- * (S2). Se lee el AST para no ejecutar `data/projects.ts`.
+ * (S2). Se lee el AST para no ejecutar `data/projects.ts`. `funky-forge` y
+ * `funky-secure` esperan la decision de home; `gentle-pi-orca-status` queda
+ * fuera de la home por decision del dueno (S14).
  */
-test("solo funky-forge y funky-secure viven solo en el catalogo (sin home)", () => {
+test("solo funky-forge, funky-secure y gentle-pi-orca-status viven solo en el catalogo (sin home)", () => {
   const withHome = new Set(topLevelStringProps(fichaFiles(), "home").map((entry) => entry.file));
   const catalogOnly = fichaFiles().filter((file) => !withHome.has(file));
   assert.deepEqual(catalogOnly, [
     "data/projects/funky-forge.ts",
     "data/projects/funky-secure.ts",
+    "data/projects/gentle-pi-orca-status.ts",
   ]);
 });
 
 /**
  * `getCatalog()` cubre TODAS las fichas: el array `projects` de
- * `data/projects.ts` lista las 11 y cada entrada es el import de su ficha, asi
+ * `data/projects.ts` lista las 12 y cada entrada es el import de su ficha, asi
  * que ninguna queda fuera del catalogo por olvido de registro.
  */
-test("getCatalog() cubre las 11 fichas del data layer", () => {
+test("getCatalog() cubre las 12 fichas del data layer", () => {
   const source = parse("data/projects.ts");
 
   const imports = new Map();
@@ -193,7 +196,7 @@ test("getCatalog() cubre las 11 fichas del data layer", () => {
     return element.text;
   });
 
-  assert.equal(entries.length, 11);
+  assert.equal(entries.length, 12);
   const modules = entries.map((name) => {
     const specifier = imports.get(name);
     assert.ok(specifier, `${name} debe importarse desde ./projects/<id>`);
