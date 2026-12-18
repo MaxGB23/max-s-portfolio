@@ -66,13 +66,14 @@ Presupuesto = líneas cambiadas del rango, con `git diff --shortstat <base> <tip
 | 15 | `slice/15-measurement-scripts` | `2ba6290` | 734 | `slice/14` | scripts de medición de ritmo y RSC — `size:exception` |
 | 16 | `slice/16-live-docs` | `13aaf00`, `2121904`, `bdc5d61` | 69 | `slice/15` | corregir afirmaciones vivas + registro del pase |
 | 17 | `slice/17-forge-data` | `1d4ca2c` | 90 | `slice/16` | datos medidos de la ficha Forge |
-| 18 | `slice/18-delivery-record` | commits nuevos | ~300 | `slice/17` | este plan + `odd/tasks/docs-pass.plan.md`; crece con cada corrección de este documento |
+| 18 | `slice/18-delivery-record` | `1d4ca2c..10656b6` (14) | 1539 | `slice/17` | registro de entrega, correcciones del plan, narrativas e imágenes de Forge, ritmo del catálogo, data nueva de Forge y Secure y este re-medido — `size:exception` |
 
-**Excepciones de tamaño (5).** El presupuesto cede en cinco cortes, con motivo:
+**Excepciones de tamaño (6).** El presupuesto cede en seis cortes, con motivo:
 
 - 03 y 13: suman 4965 líneas, de las cuales 4223 son `design/` (tableros, `design/system.md` y los `design.json`/`comments.json` de la fase 0) y 742 son los registros ODD que viajan con ellos (`odd/tasks/projects-catalog.md` y dos planes de navegación) más el cambio en `.gitignore`. Los tableros son artefactos de canvas, no código que se revise línea a línea.
 - 06 y 12: una ruta con su test y un fix con sus guards. Partirlos separaría el test de lo que verifica.
 - 15: dos scripts de medición independientes. Partirlos exige reescribir el commit: el author date se conservaría con `--date`, pero el hash y la committer date cambiarían, y el corte dejaría de caer en fronteras.
+- 18: acumula todo lo que llegó después de `1d4ca2c` (14 commits, 1539 líneas). No lleva presupuesto de PR habitual porque es el registro de la entrega y la data nueva de las fichas; si el dueño quiere revisarlo aparte, se corta en frontera de commit.
 
 ## Reglas de entrega
 
@@ -144,3 +145,15 @@ Las tres correcciones de este cierre **no se sometieron a una tercera ronda**: e
 **L6** (2026-11-24, gates del lote A). Pasada completa sobre `slice/04-project-entries`, la última del lote: `pnpm test` 79/79, `pnpm lint:docs` 0 bloqueantes (4 avisos C4 preexistentes), `pnpm audit:i18n` 0 problemas en 642 hojas L, y con `.next` limpio `pnpm typecheck` 0 y `pnpm build` 0 (rutas `ƒ /`, `ƒ /_not-found`, `ƒ /proyectos/[id]`). La primera pasada falló en `typecheck` y `build` por tipos generados de `/proyectos` que quedaron en `.next` de otra rama; de ahí la regla de `.next` limpio.
 
 **L7** (2026-11-24, cambio de destino). El dueño decidió que la entrega **no** va a `main` todavía: es una feature grande y no debe llegar a producción. El destino es la rama remota `feat/projects-catalog`, que ya contiene los 24 commits y los de registro. Los 18 PRs quedan como material de revisión, `main` no se toca y los issues #54–#57 siguen abiertos, porque su criterio de cierre es el comportamiento en `main`. Cuando el dueño lo autorice, se mergea a `main` con merge commits, en el orden de la tabla.
+
+**L8** (2026-12-18, re-medido tras la data nueva). `HEAD` = `10656b6` en `feat/projects-catalog`:
+
+```
+git rev-list --count origin/main..HEAD                -> 38
+ git diff --shortstat origin/main...HEAD              -> 79 files changed, 9368 insertions(+), 269 deletions(-)
+ git diff --shortstat 1d4ca2c..10656b6                 -> 35 files changed, 1372 insertions(+), 167 deletions(-)
+ git rev-list --count 1d4ca2c..10656b6                 -> 14
+ git status -sb                                        -> ahead 38, behind 44
+```
+
+Las slices 01–17 no cambian (sus tips son anteriores a `1d4ca2c`). La slice 18 absorbe los 14 commits posteriores y queda con presupuesto medido de 1539 líneas, declarado como sexta excepción de tamaño. La data nueva de Forge y Secure entra en `10656b6`; los MD de `docs/projects/candidatos/` siguen sin trackear (S16 de `odd/tasks/projects-catalog.md`).
