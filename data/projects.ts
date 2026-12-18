@@ -31,13 +31,14 @@ export type {
   ProjectImageL,
   L,
   Localized,
+  LocalizedProject,
   LocalizedProjectImage,
   LocalizedMetric,
   LocalizedLink,
   LocalizedNode,
 } from "./projects/types";
 
-export { localizeProject } from "./projects/types";
+export { localizeProject, productionMetricValue } from "./projects/types";
 export { HOME_FEATURED, HOME_GRID } from "./projects/types";
 
 // Alias sin sufijo hacia los tipos YA LOCALIZADOS. Los componentes de render
