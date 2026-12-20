@@ -350,9 +350,9 @@ export const funkyTheme: ProjectL = {
   },
   architecture: {
     name: {
-      // Nombre del tema: identidad a proposito.
-      es: "funky-theme",
-      en: "funky-theme",
+      // Titulo del tema en Title Case: el grafo y la ficha dicen lo mismo.
+      es: "Funky Theme",
+      en: "Funky Theme",
     },
     description: {
       es: "Tema oscuro semántico original para VS Code (MIT): 5 variantes derivadas de una paleta jerárquica en un único config (SSOT) para editores — se toca un valor y todo el tema se mantiene coherente. Expansión cross-editor (Zed, registry oficial) y terminal IA (funky-theme-tui, con variaciones propias) desde la misma base.",

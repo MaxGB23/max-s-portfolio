@@ -269,9 +269,9 @@ export const funkyAi: ProjectL = {
   },
   architecture: {
     name: {
-      // Nombre propio del producto: identidad a proposito.
-      es: "funky-ai",
-      en: "funky-ai",
+      // Titulo de la ficha en Title Case: el grafo y la ficha dicen lo mismo.
+      es: "Funky AI",
+      en: "Funky AI",
     },
     description: {
       es: "Ecosistema de un solo CLI en Node.js con pnpm y sin interfaz gráfica: une reglas de trabajo con IA, plantillas de planificación y herramientas de costos en un único punto de entrada.",

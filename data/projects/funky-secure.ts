@@ -18,9 +18,10 @@ import { MEDIA_FIT_CONTAIN, linkLabelCode, type ProjectL } from "./types";
 export const funkySecure: ProjectL = {
   id: "funky-secure",
   title: {
-    // Nombre propio del producto: identidad a proposito.
-    es: "funky secure",
-    en: "funky secure",
+    // Nombre propio del producto en Title Case, dos palabras y sin guion para
+    // el split de acento del detalle (RFC catalog-titles-graphs).
+    es: "Funky Secure",
+    en: "Funky Secure",
   },
   category: {
     // Categoria propia: no hereda "AI Engineering" porque el producto cuida la
@@ -33,8 +34,8 @@ export const funkySecure: ProjectL = {
     en: "CLI that audits and initializes the supply-chain posture of a Node/pnpm repository: thirteen static rules, a verdict and an executable plan; it does not install, does not use the network and writes nothing unless asked.",
   },
   metric: {
-    es: "Trece reglas estáticas, un veredicto y un plan ejecutable",
-    en: "Thirteen static rules, a verdict and an executable plan",
+    es: "13 reglas · veredicto · plan ejecutable",
+    en: "13 rules · verdict · executable plan",
   },
   // Stack names: no se traducen.
   tags: ["Node.js", "TypeScript", "CLI", "pnpm"],
@@ -229,14 +230,15 @@ export const funkySecure: ProjectL = {
   },
   // Topologia de la seccion "Ingenieria" del MD: cuatro capas en una sola
   // direccion, targets -> collectors -> reglas puras -> reporte/render.
+  // Los hijos de cada capa salen del contrato de reglas y salida del doc.
   architecture: {
     name: {
-      es: "funky-secure",
-      en: "funky-secure",
+      es: "Funky Secure",
+      en: "Funky Secure",
     },
     description: {
-      es: "Cuatro capas en una sola dirección: targets → collectors → reglas puras → reporte/render",
-      en: "Four layers in one direction only: targets → collectors → pure rules → report/render",
+      es: "Cuatro capas en una sola dirección: targets → collectors → reglas puras → reporte/render. El catálogo de reglas es la única fuente de verdad y ninguna regla hace I/O.",
+      en: "Four layers in one direction only: targets → collectors → pure rules → report/render. The rule catalog is the single source of truth and no rule does I/O.",
     },
     children: [
       {
@@ -244,24 +246,108 @@ export const funkySecure: ProjectL = {
           es: "targets",
           en: "targets",
         },
+        description: {
+          es: "Lo que el scan lee en solo lectura, sin instalar ni consultar la red",
+          en: "What the scan reads read-only, without installing or querying the network",
+        },
+        children: [
+          {
+            name: {
+              es: "Manifiesto y lockfile",
+              en: "Manifest and lockfile",
+            },
+          },
+          {
+            name: {
+              es: "Workflows y permisos de CI",
+              en: "Workflows and CI permissions",
+            },
+          },
+          {
+            name: {
+              es: "Entorno, `.npmrc` y archivos sensibles",
+              en: "Environment, `.npmrc` and sensitive files",
+            },
+          },
+        ],
       },
       {
         name: {
           es: "collectors",
           en: "collectors",
         },
+        description: {
+          es: "Recolectan los hechos que consumen las reglas puras",
+          en: "Collect the facts consumed by the pure rules",
+        },
+        children: [
+          {
+            name: {
+              es: "Recolección de solo lectura, sin red ni escritura",
+              en: "Read-only collection, no network and no writes",
+            },
+          },
+          {
+            name: {
+              es: "Un dato faltante degrada a `skip`, nunca a `PASS`",
+              en: "A missing fact degrades to `skip`, never to `PASS`",
+            },
+          },
+        ],
       },
       {
         name: {
           es: "reglas puras",
           en: "pure rules",
         },
+        description: {
+          es: "Trece reglas estáticas, cada una función pura sobre los hechos recolectados",
+          en: "Thirteen static rules, each a pure function over the collected facts",
+        },
+        children: [
+          {
+            name: {
+              es: "Cero I/O y ninguna regla lee hallazgos de otra",
+              en: "Zero I/O and no rule reads another's findings",
+            },
+          },
+          {
+            name: {
+              es: "`explain <regla>` imprime fricción, evidencia y remediación",
+              en: "`explain <rule>` prints friction, evidence and remediation",
+            },
+          },
+        ],
       },
       {
         name: {
           es: "reporte/render",
           en: "report/render",
         },
+        description: {
+          es: "JSON determinista y salida humana por columnas; el color solo vive en TTY",
+          en: "Deterministic JSON and human column output; color only lives in TTY",
+        },
+        children: [
+          {
+            name: {
+              es: "Orden fijo scope → target → rule → path → line",
+              en: "Fixed order scope → target → rule → path → line",
+            },
+          },
+          {
+            name: {
+              es: "NFC y sin timestamp por defecto",
+              en: "NFC and no timestamp by default",
+            },
+          },
+          {
+            name: {
+              es: "Cuatro códigos de salida: 0, 1, 2 y 3",
+              en: "Four exit codes: 0, 1, 2 and 3",
+            },
+          },
+        ],
       },
     ],
   },
