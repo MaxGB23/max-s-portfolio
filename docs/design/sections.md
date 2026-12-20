@@ -95,10 +95,13 @@ pagina, `scripts/section-spacing.mjs` compensa el padding propio de
 (`scripts/rhythm-contract.mjs`) no cambiaron.
 
 La ruta `/proyectos` no consume `PAGE_SPACER_CLASSES`: esos seis pares describen
-la home. Su ritmo es el de su board (48/72px bajo los 64px de la navbar), con
+la home. Su ritmo es el de su cabecera (48/64px de aire bajo los 64px de la
+navbar, igual que el `SECTION_GAP_Y` que sigue al titulo), con
 `SECTION_GAP_Y` (48/64px) bajo el titulo y un borde inferior de `SECTION_GAP`
 (96/128px: ese mismo padding mas un `SectionSpacing` con `SECTION_GAP_HALF`).
-El detalle vive en `components-detail.md` 4.5b.
+El detalle vive en `components-detail.md` 4.5b. La decisión de no ajustar más
+el aire superior pese al efecto óptico del navbar transparente sin borde está
+en `components-detail.md` 4.5b (decision 2026-12-19).
 
 ## 4. Geometria por componente (4.1-4.4)
 

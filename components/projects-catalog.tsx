@@ -80,7 +80,7 @@ export function ProjectsCatalog() {
       <Section
         as="div"
         insetClassName="px-6"
-        className="relative pt-28 md:pt-34 text-center"
+        className="relative pt-28 md:pt-32 text-center"
         innerClassName="flex flex-col items-center text-center"
       >
         <Reveal delayEnter>

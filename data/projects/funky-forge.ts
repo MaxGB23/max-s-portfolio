@@ -22,9 +22,10 @@ import { MEDIA_FIT_CONTAIN, linkLabelCode, type ProjectL } from "./types";
 export const funkyForge: ProjectL = {
   id: "funky-forge",
   title: {
-    // Nombre propio del producto: identidad a proposito.
-    es: "funky-forge",
-    en: "funky-forge",
+    // Nombre propio del producto en Title Case, dos palabras y sin guion para
+    // el split de acento del detalle (RFC catalog-titles-graphs).
+    es: "Funky Forge",
+    en: "Funky Forge",
   },
   category: {
     // Misma familia que el hub: "Dev Tools" y "AI Engineering" ya son los
@@ -37,8 +38,8 @@ export const funkyForge: ProjectL = {
     en: "Portable method and deterministic CLI that plans and prices a project in four gated phases — problem, design, estimation and proposal: every number traces back to a written artifact, an independent review and a human decision.",
   },
   metric: {
-    es: "Un precio que se puede defender, con cuatro compuertas y decisión humana",
-    en: "A price you can defend, with four gates and a human decision",
+    es: "Precio defendible · 4 compuertas",
+    en: "Defensible price · 4 gates",
   },
   // Stack names: no se traducen.
   tags: ["Node.js", "JavaScript", "JSDoc", "CLI", "pnpm", "Markdown"],
@@ -247,14 +248,15 @@ export const funkyForge: ProjectL = {
   },
   // Topologia de la seccion "Como esta construido" del MD: cuatro capas sin
   // estado oculto; la capa, donde vive y quien la lee salen de esa tabla (S9).
+  // Los hijos de cada capa salen de las fases, artefactos y contrato del doc.
   architecture: {
     name: {
-      es: "funky-forge",
-      en: "funky-forge",
+      es: "Funky Forge",
+      en: "Funky Forge",
     },
     description: {
-      es: "Cuatro capas sin estado oculto: el método, el CLI, los artefactos y los informes de compuerta",
-      en: "Four layers with no hidden state: the method, the CLI, the artifacts and the gate reports",
+      es: "Cuatro capas sin estado oculto: el método, el CLI, los artefactos y los informes de compuerta. Todo lo que un proyecto sabe vive en archivos Markdown; no hay base de datos, servicio ni estado oculto.",
+      en: "Four layers with no hidden state: the method, the CLI, the artifacts and the gate reports. Everything a project knows lives in Markdown files; there is no database, service or hidden state.",
     },
     children: [
       {
@@ -266,6 +268,26 @@ export const funkyForge: ProjectL = {
           es: "`skill/` · lo lee el agente en el proyecto donde se instaló",
           en: "`skill/` · read by the agent in the project where it was installed",
         },
+        children: [
+          {
+            name: {
+              es: "Cuatro fases: problem → design → estimate → proposal",
+              en: "Four phases: problem → design → estimate → proposal",
+            },
+          },
+          {
+            name: {
+              es: "Revisores independientes, ciegos y de solo lectura",
+              en: "Independent, blind, read-only reviewers",
+            },
+          },
+          {
+            name: {
+              es: "Compuerta: check + informe sin BLOCK + aprobación humana",
+              en: "Gate: check + report without BLOCK + human approval",
+            },
+          },
+        ],
       },
       {
         name: {
@@ -276,6 +298,26 @@ export const funkyForge: ProjectL = {
           es: "`bin/` y `src/` · lo lee el agente a través del shell",
           en: "`bin/` and `src/` · read by the agent through the shell",
         },
+        children: [
+          {
+            name: {
+              es: "Seis comandos: install, init, check, approve, stale y calc",
+              en: "Six commands: install, init, check, approve, stale and calc",
+            },
+          },
+          {
+            name: {
+              es: "Tres códigos de salida: 0 pasó, 1 falló, 2 es decisión humana",
+              en: "Three exit codes: 0 passed, 1 failed, 2 is a human decision",
+            },
+          },
+          {
+            name: {
+              es: "51 códigos de error con nombre propio",
+              en: "51 named error codes",
+            },
+          },
+        ],
       },
       {
         name: {
@@ -286,6 +328,32 @@ export const funkyForge: ProjectL = {
           es: "`.funky-forge/*.md` · los lee la persona, el agente, el revisor y el CLI",
           en: "`.funky-forge/*.md` · read by the person, the agent, the reviewer and the CLI",
         },
+        children: [
+          {
+            name: {
+              es: "`brief.md` · fase problem",
+              en: "`brief.md` · problem phase",
+            },
+          },
+          {
+            name: {
+              es: "`design.md` · fase design",
+              en: "`design.md` · design phase",
+            },
+          },
+          {
+            name: {
+              es: "`estimate.md` · fase estimate",
+              en: "`estimate.md` · estimate phase",
+            },
+          },
+          {
+            name: {
+              es: "`proposal.md` · fase proposal",
+              en: "`proposal.md` · proposal phase",
+            },
+          },
+        ],
       },
       {
         name: {
@@ -296,6 +364,26 @@ export const funkyForge: ProjectL = {
           es: "`.funky-forge/gates/*.md` · los lee el CLI y quien audita la decisión",
           en: "`.funky-forge/gates/*.md` · read by the CLI and whoever audits the decision",
         },
+        children: [
+          {
+            name: {
+              es: "Un informe por fase en `gates/<n>-<fase>.md`",
+              en: "One report per phase in `gates/<n>-<phase>.md`",
+            },
+          },
+          {
+            name: {
+              es: "Formato v2: schema, method_version y hashes explícitos",
+              en: "v2 format: schema, method_version and explicit hashes",
+            },
+          },
+          {
+            name: {
+              es: "`approved_hash` ata el cuerpo aprobado y detecta ediciones",
+              en: "`approved_hash` binds the approved body and detects edits",
+            },
+          },
+        ],
       },
     ],
   },

@@ -41,10 +41,19 @@
   `lib/projects-catalog.ts` (familia, activos, `finished`); un grupo vacio no se
   pinta.
 - Encabezado: `Section as="div"`, `insetClassName="px-6"`, `className="relative
-  pt-28 md:pt-34 text-center"` (navbar fija + los 48/72px del board). Es un `h1`
+  pt-28 md:pt-32 text-center"` (navbar fija de 64px + 48/64px de aire: 112/128px
+  de padding total, medidos; el aire bajo la navbar iguala el `SECTION_GAP_Y`
+  que separa el titulo del primer grupo). Es un `h1`
   (titulo del documento) con el patron de dos spans de la home, `text-fluid-
   section`, `gap-2 md:gap-3` y acento `text-purple-accent brightness-110`; las
   cabeceras de grupo son `h2`.
+- Ritmo del encabezado: se mantiene `pt-28 md:pt-32` (48/64px de aire arriba y
+  abajo) aunque el aire superior parezca mayor. El navbar fijo está transparente
+  y sin borde en el top (mismo default que el hero), así que su altura de 64px
+  se funde con el fondo oscuro y el ojo lee un solo bloque; es efecto óptico, no
+  una diferencia medida. Se descartó subir más el titulo (`pt-24 md:pt-28`
+  dejaba 32/48px arriba contra 48/64px abajo) y se descartó tocar el navbar.
+  Decisión 2026-12-19 (RFC `catalog-titles-graphs` D4).
 - Catalogo: `Section insetClassName="px-6" className={SECTION_GAP_Y}`
   (`py-12 md:py-16` = 48/64, el mismo par que ya usaba el top; antes el bottom
   era `pb-16 md:pb-24`, un numero suelto fuera del sistema), y el borde con el

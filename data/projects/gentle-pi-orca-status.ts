@@ -24,11 +24,11 @@ import { MEDIA_FIT_CONTAIN, linkLabelCode, type ProjectL } from "./types";
 export const gentlePiOrcaStatus: ProjectL = {
   id: "gentle-pi-orca-status",
   title: {
-    // Nombre corto de producto (el MD lo titula "Orca Status for Gentle Shell").
-    // Dos palabras para que el detalle aplique su estilo de titulo (la ultima
-    // palabra en acento), igual que "Funky AI". El slug npm sigue siendo el id.
-    es: "Orca Status",
-    en: "Orca Status",
+    // Titulo de producto en Title Case, sin guion y de dos o mas palabras para
+    // el split de acento del detalle; nombra gentle-shell, que es el lugar donde
+    // la ficha debe decirlo de entrada (RFC catalog-titles-graphs).
+    es: "Orca Status for Gentle Shell",
+    en: "Orca Status for Gentle Shell",
   },
   category: {
     // Misma familia que el hub: herramienta para arneses de agentes en la
@@ -42,8 +42,8 @@ export const gentlePiOrcaStatus: ProjectL = {
     en: "A pi extension that corrects Orca's per-pane agent row: when a turn ends but a background subagent, job or CI wait is still pending, the row says `working` with the count instead of `done`.",
   },
   metric: {
-    es: "La fila de estado dice la verdad mientras queda trabajo pendiente",
-    en: "The status row tells the truth while background work is still pending",
+    es: "La fila de estado dice la verdad",
+    en: "The status row tells the truth",
   },
   // Stack names: no se traducen.
   tags: ["TypeScript", "Node.js", "pi", "Orca", "gentle-shell"],
@@ -123,8 +123,8 @@ export const gentlePiOrcaStatus: ProjectL = {
       },
       {
         value: {
-          es: "0",
-          en: "0",
+          es: "Cero",
+          en: "Zero",
         },
         label: {
           es: "dependencias de runtime",
@@ -257,23 +257,27 @@ export const gentlePiOrcaStatus: ProjectL = {
       en: "Does your status row say the session finished while work that will resume it is still pending?",
     },
   },
-  // Topologia real tomada de la seccion de arquitectura del MD: dos canales de
-  // trabajo pendiente, un solo punto de intercepcion y la cadena de salida
-  // hasta la fila de Orca.
+  // Topologia real tomada de la seccion de arquitectura del MD: extension de
+  // pi para gentle-shell; dos canales de trabajo pendiente, cuatro modulos, la
+  // procedencia del revert y la cadena de salida hasta la fila de Orca.
   architecture: {
     name: {
-      es: "gentle-pi-orca-status",
-      en: "gentle-pi-orca-status",
+      es: "Orca Status for Gentle Shell",
+      en: "Orca Status for Gentle Shell",
     },
     description: {
-      es: "Extensión de pi: un solo punto de intercepción, sin demonio ni protocolo privado",
-      en: "pi extension: one interception point, no daemon and no private protocol",
+      es: "Extensión de pi para gentle-shell: un solo punto de intercepción, sin demonio, sin protocolo privado y sin parchear el host",
+      en: "pi extension for gentle-shell: one interception point, no daemon, no private protocol and no host patching",
     },
     children: [
       {
         name: {
           es: "Canales de trabajo pendiente",
           en: "Pending-work channels",
+        },
+        description: {
+          es: "Dos fuentes que siguen vivas cuando un turno termina: subagentes, jobs y esperas de CI",
+          en: "Two sources still alive when a turn ends: subagents, jobs and CI waits",
         },
         children: [
           {
@@ -302,6 +306,10 @@ export const gentlePiOrcaStatus: ProjectL = {
         name: {
           es: "Cuatro módulos",
           en: "Four modules",
+        },
+        description: {
+          es: "Cuatro responsabilidades separadas con un publicador inyectado",
+          en: "Four separate responsibilities with an injected publisher",
         },
         children: [
           {
@@ -348,8 +356,48 @@ export const gentlePiOrcaStatus: ProjectL = {
       },
       {
         name: {
+          es: "Procedencia del revert",
+          en: "Revert provenance",
+        },
+        description: {
+          es: "La regla recuerda que ella escribió el estado publicado; no compara valores",
+          en: "The rule remembers that it wrote the published status; it does not compare values",
+        },
+        children: [
+          {
+            name: {
+              es: "Revertir solo lo que escribió la extensión",
+              en: "Revert only what the extension wrote",
+            },
+          },
+          {
+            name: {
+              es: "Nunca un `error` genuino",
+              en: "Never a genuine `error`",
+            },
+          },
+          {
+            name: {
+              es: "Siempre a través del punto de intercepción",
+              en: "Always through the interception point",
+            },
+          },
+          {
+            name: {
+              es: "Nada si la fila nunca se corrigió",
+              en: "Nothing when the row was never corrected",
+            },
+          },
+        ],
+      },
+      {
+        name: {
           es: "Cadena de salida",
           en: "Output chain",
+        },
+        description: {
+          es: "Del reporte OSC 7501 que ya emite pi hasta la fila que Orca guarda en su base SQLite",
+          en: "From the OSC 7501 report pi already emits to the row Orca stores in its SQLite database",
         },
         children: [
           {
@@ -357,17 +405,29 @@ export const gentlePiOrcaStatus: ProjectL = {
               es: "`Terminal.setProgramStatus` (reporte OSC 7501)",
               en: "`Terminal.setProgramStatus` (OSC 7501 report)",
             },
+            description: {
+              es: "El host emite el estado con `app` y `kind` intactos",
+              en: "The host emits the status with `app` and `kind` intact",
+            },
           },
           {
             name: {
               es: "PTY del panel de Orca",
               en: "PTY of the Orca pane",
             },
+            description: {
+              es: "El panel recibe el reporte OSC 7501 en su terminal",
+              en: "The pane receives the OSC 7501 report in its terminal",
+            },
           },
           {
             name: {
               es: "Fila de agente en Orca",
               en: "Agent row in Orca",
+            },
+            description: {
+              es: "Orca pinta `working` con el conteo mientras queda trabajo pendiente, en vez de `done`",
+              en: "Orca paints `working` with the count while work is pending, instead of `done`",
             },
           },
         ],
