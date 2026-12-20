@@ -30,3 +30,4 @@ Catálogo `/proyectos`: títulos Title Case, grafos más ricos, métricas cortas
 - L3. Corrección del usuario: los títulos van en Title Case, ej. "Gestión de Apoyos Sociales", igual en el grafo; eliminar `design/projects-catalog/`; Orca Status debe decir gentle-shell en un título de 2+ palabras; métrica de runtime de Orca como "Cero"/"Zero"; documentar el espaciado del encabezado; abrir issue y PR y mergear a main.
 - L4. Usuario: "La metrica es muy larga para los 3 proyectos" (pills de tarjeta de Funky Forge, Funky Secure y Orca Status).
 - L5. La data del worktree `projects-catalog` se queda untracked por ahora; no se copia a main.
+- L6. Entrega: un solo PR pedido por el dueño (issue #80). El bulk son datos de grafos y docs/RFC; los boards de `design/projects-catalog/` se eliminan en un commit propio. Límite de revisión (~400 líneas): lo exceden los datos de arquitectura y la documentación, no lógica nueva.
