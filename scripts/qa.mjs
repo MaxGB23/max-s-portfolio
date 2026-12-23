@@ -9,14 +9,16 @@
  */
 import { spawnSync } from "node:child_process";
 
-// `rsc-slow-arrival.mjs` is the only one here that also needs a PRODUCTION
-// build (`pnpm build && pnpm start`): its claim is the router committing a
-// transition while the RSC payload is delayed, which dev serves differently.
+// `rsc-slow-arrival.mjs` and `overlay-back.mjs` need a PRODUCTION build
+// (`pnpm build && pnpm start`): the first's claim is the router committing a
+// transition while the RSC payload is delayed, which dev serves differently;
+// the second's claim is the touch system back gesture and history sentinel.
 const guards = [
   "navbar-deep-link-bg.mjs",
   "about-reveal-order.mjs",
   "measure-rhythm.mjs",
   "rsc-slow-arrival.mjs",
+  "overlay-back.mjs",
 ];
 const flags = process.argv.slice(2);
 const failed = [];

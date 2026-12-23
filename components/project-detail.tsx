@@ -19,6 +19,7 @@ import { ArrowLeft, ArrowUpRight, BarChart3, ChevronLeft, ChevronRight, Github, 
 import { StackIcon } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { takeHomeScroll, useLenis } from "@/hooks/use-lenis";
+import { useOverlayBack } from "@/hooks/use-overlay-back";
 import type { ProjectImage, ProjectMetric, ProjectL } from "@/data/projects";
 import { MEDIA_FIT_CONTAIN, MEDIA_FIT_COVER } from "@/data/projects/types";
 import { localizeProject } from "@/data/projects";
@@ -477,6 +478,9 @@ export function ProjectDetail({
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const isLightboxOpen = lightboxIndex !== null;
   const closeLightbox = useCallback(() => setLightboxIndex(null), []);
+  // El back del sistema cierra el visor en vez de salir de la ficha (issue
+  // #79). Cerrar desde la UI (X, Escape, backdrop) consume el centinela.
+  const dismissLightbox = useOverlayBack(isLightboxOpen, closeLightbox);
 
   // Precarga del set de la galeria (ver el efecto de abajo).
   const [prefetchGallery, setPrefetchGallery] = useState(false);
@@ -609,7 +613,7 @@ export function ProjectDetail({
 
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
-        closeLightbox();
+        dismissLightbox();
         return;
       }
       // ←/→ recorren la galería, igual que los botones ◀ ▶. Sin esto el lightbox
@@ -635,7 +639,7 @@ export function ProjectDetail({
       lenis?.start();
       window.removeEventListener("keydown", onKeyDown);
     };
-  }, [lightboxIndex, closeLightbox, lenis, realImages.length, nextLightbox, prevLightbox]);
+  }, [lightboxIndex, dismissLightbox, lenis, realImages.length, nextLightbox, prevLightbox]);
 
   // Touch zoom & navigation — zero dependencies, plain pointer events. At rest
   // one finger swipes prev/next (`touch-pan-y` on the overlay keeps the browser
@@ -1055,8 +1059,8 @@ export function ProjectDetail({
       suppressClose.current = false;
       return;
     }
-    closeLightbox();
-  }, [closeLightbox]);
+    dismissLightbox();
+  }, [dismissLightbox]);
 
   return (
     <div ref={rootRef}>
@@ -1430,7 +1434,7 @@ export function ProjectDetail({
           <button
             ref={closeButtonRef}
             type="button"
-            onClick={closeLightbox}
+            onClick={() => dismissLightbox()}
             aria-label={t("section.projects.lightboxClose")}
             className="absolute top-4 right-4 z-10 inline-flex items-center justify-center w-11 h-11 rounded-full bg-white/10 text-white hover:bg-white/20 transition-colors duration-200 touch-manipulation"
           >

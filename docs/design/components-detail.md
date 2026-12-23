@@ -324,6 +324,11 @@ margen vertical. Badge `px-3.5 py-1 text-xs 2xl:text-sm`: el `py-1` es
     pintado transform-aware; cada gesto suprime el click sintetico
     (`suppressClose`); zoom se reinicia al cambiar de imagen o cerrar y no agrega
     entradas de historial. Driver manual WebKit: `scripts/lightbox-zoom.mjs`.
+  - Back del sistema: con el visor abierto, un back cierra el lightbox y deja al
+    visitante en la ficha; un segundo back sale como siempre (issue #79). X,
+    `Escape` y el backdrop consumen el centinela via `dismissLightbox`
+    (`useOverlayBack`), y cambiar de imagen con flechas o swipe no agrega
+    entradas de historial. Ver `platform.md` 8.
 
 ### 4.11 ProductsSection - NO RENDERIZADA
 
