@@ -311,6 +311,19 @@ margen vertical. Badge `px-3.5 py-1 text-xs 2xl:text-sm`: el `py-1` es
     efecto de gestion de foco depende del booleano `isLightboxOpen`, no de
     `lightboxIndex`: si dependiera del indice, cada flecha re-ejecutaria el efecto
     y capturaria un control del lightbox como "opener".
+  - Zoom tactil (issue #83): el stage de la imagen (`figure > div`, no el
+    `<figure>`, para que flechas/caption no escalen) recibe `transform`
+    (`translate3d` + `scale`) escrito por ref, sin re-render por movimiento. Pinch
+    1x-3x anclado al punto medio; doble-tap en la imagen pintada (no letterbox ni
+    backdrop, que siguen cerrando) alterna 1x <-> 2.5x anclado al tap (<300ms,
+    <25px); con zoom, un dedo hace pan acotado a la imagen escalada y el empuje
+    horizontal >= 60px tras el clamp navega next/prev y reinicia zoom (el swipe de
+    un dedo solo navega en reposo). El overlay conserva `touch-pan-y` en reposo y
+    el stage pasa a `touch-none` con zoom; `will-change: transform` solo con zoom y
+    el toggle programatico respeta `prefers-reduced-motion`. Hit-test del rect
+    pintado transform-aware; cada gesto suprime el click sintetico
+    (`suppressClose`); zoom se reinicia al cambiar de imagen o cerrar y no agrega
+    entradas de historial. Driver manual WebKit: `scripts/lightbox-zoom.mjs`.
   - Back del sistema: con el visor abierto, un back cierra el lightbox y deja al
     visitante en la ficha; un segundo back sale como siempre (issue #79). X,
     `Escape` y el backdrop consumen el centinela via `dismissLightbox`

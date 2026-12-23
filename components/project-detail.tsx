@@ -189,6 +189,37 @@ function KpiGrid({ metrics }: { metrics: ProjectMetric[] }) {
 const FOCUSABLE_IN_LIGHTBOX =
   'button:not([disabled]), [href], input:not([disabled]), select, textarea, [tabindex]:not([tabindex="-1"])';
 
+/** Zoom limits for the lightbox image stage (touch pinch / double-tap). */
+const LIGHTBOX_MAX_SCALE = 3;
+const LIGHTBOX_DOUBLE_TAP_SCALE = 2.5;
+/** Extra horizontal drag past the pan boundary before switching images. */
+const LIGHTBOX_EDGE_PUSH_PX = 60;
+
+type LightboxGesture =
+  | { kind: "idle" }
+  | { kind: "swipe"; id: number; startX: number; startY: number }
+  | {
+      kind: "pan";
+      id: number;
+      startX: number;
+      startY: number;
+      startTx: number;
+      startTy: number;
+      moved: boolean;
+      startedAt: number;
+      overflowX: number;
+      overflowY: number;
+    }
+  | { kind: "pinch"; d0: number; s0: number; anchorX: number; anchorY: number };
+
+function prefersReducedMotion() {
+  return (
+    typeof window !== "undefined" &&
+    typeof window.matchMedia === "function" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  );
+}
+
 export function ProjectDetail({
   project,
   liveMetric,
@@ -610,65 +641,418 @@ export function ProjectDetail({
     };
   }, [lightboxIndex, dismissLightbox, lenis, realImages.length, nextLightbox, prevLightbox]);
 
-  // Touch swipe navigation — zero dependencies, plain pointer events. A ~50px
-  // deltaX threshold with the horizontal axis dominant (so vertical drags are
-  // ignored) keeps accidential small taps from navigating. `touch-pan-y` on
-  // the overlay (below) is what makes this work on mobile: without it the
-  // browser claims horizontal gestures and fires pointercancel instead of
-  // pointerup, so the swipe never lands.
-  const swipeStart = useRef<{ x: number; y: number } | null>(null);
+  // Touch zoom & navigation — zero dependencies, plain pointer events. At rest
+  // one finger swipes prev/next (`touch-pan-y` on the overlay keeps the browser
+  // from claiming the horizontal gesture). Pinch zooms 1x–3x anchored at the
+  // finger midpoint; double-tap on the painted image toggles 1x <-> 2.5x at the
+  // tap point. While zoomed, one finger pans clamped to the image and pushing
+  // past a horizontal edge navigates and resets zoom. The transform lives on the
+  // stage div (not the figure, so arrows/caption stay put), driven through refs
+  // and a direct style write so movement never re-renders React.
+  const lightboxImageRef = useRef<HTMLImageElement | null>(null);
+  const lightboxStageRef = useRef<HTMLDivElement | null>(null);
+  const lightboxPointers = useRef<Map<number, { x: number; y: number }>>(new Map());
+  const lightboxZoom = useRef({ scale: 1, tx: 0, ty: 0 });
+  const lightboxZoomedRef = useRef(false);
+  const [lightboxZoomed, setLightboxZoomed] = useState(false);
+  const lightboxGesture = useRef<LightboxGesture>({ kind: "idle" });
+  const lightboxTap = useRef<{ time: number; x: number; y: number } | null>(null);
+  const lightboxTransitionTimer = useRef<number | null>(null);
   const suppressClose = useRef(false);
-  const onLightboxPointerDown = useCallback((event: ReactPointerEvent<HTMLDivElement>) => {
-    swipeStart.current = { x: event.clientX, y: event.clientY };
+
+  const markSuppressClose = useCallback(() => {
+    // After a drag/pinch the browser synthesizes a click on the overlay, which
+    // would close the very lightbox we just used. The timeout is a safety net
+    // for browsers that skip the click after a drag that ends off-element.
+    suppressClose.current = true;
+    setTimeout(() => {
+      suppressClose.current = false;
+    }, 400);
   }, []);
-  const onLightboxPointerUp = useCallback(
-    (event: ReactPointerEvent<HTMLDivElement>) => {
-      const start = swipeStart.current;
-      swipeStart.current = null;
-      if (!start) return;
-      const deltaX = event.clientX - start.x;
-      const deltaY = event.clientY - start.y;
-      if (Math.abs(deltaX) < 50 || Math.abs(deltaX) <= Math.abs(deltaY)) return;
-      // After a drag the browser synthesizes a click on the overlay, which
-      // would close the very lightbox we just navigated. Suppress that click;
-      // the timeout is a safety net for browsers that skip the click after a
-      // drag that ends off-element.
-      suppressClose.current = true;
-      setTimeout(() => {
-        suppressClose.current = false;
-      }, 400);
-      if (deltaX < 0) nextLightbox();
-      else prevLightbox();
+
+  /**
+   * Untransformed stage box + center in viewport coordinates. The stage itself
+   * carries the zoom transform, so `getBoundingClientRect()` on it reflects the
+   * transformed box; the offsetParent (the figure) does not move and gives the
+   * layout origin back.
+   */
+  const getLightboxStageGeometry = useCallback(() => {
+    const stage = lightboxStageRef.current;
+    if (!stage) return null;
+    const parent = (stage.offsetParent as HTMLElement | null) ?? stage.parentElement;
+    if (!parent) return null;
+    const width = stage.offsetWidth;
+    const height = stage.offsetHeight;
+    if (!width || !height) return null;
+    const parentRect = parent.getBoundingClientRect();
+    return {
+      cx: parentRect.left + stage.offsetLeft + width / 2,
+      cy: parentRect.top + stage.offsetTop + height / 2,
+      width,
+      height,
+    };
+  }, []);
+
+  /** Painted (object-contain) size inside the stage, before zoom. */
+  const getLightboxPaintedSize = useCallback((width: number, height: number) => {
+    const img = lightboxImageRef.current;
+    if (!img || !img.naturalWidth || !img.naturalHeight) return { width, height };
+    const ratio = img.naturalWidth / img.naturalHeight;
+    let w = width;
+    let h = w / ratio;
+    if (h > height) {
+      h = height;
+      w = h * ratio;
+    }
+    return { width: w, height: h };
+  }, []);
+
+  /** Clamp pan to the scaled painted image, reporting the overflow past it. */
+  const clampLightboxPan = useCallback(
+    (scale: number, tx: number, ty: number) => {
+      const geom = getLightboxStageGeometry();
+      if (!geom) return { tx, ty, overflowX: 0, overflowY: 0 };
+      const painted = getLightboxPaintedSize(geom.width, geom.height);
+      const maxTx = Math.max(0, (scale * painted.width - geom.width) / 2);
+      const maxTy = Math.max(0, (scale * painted.height - geom.height) / 2);
+      const clampedTx = Math.min(Math.max(tx, -maxTx), maxTx);
+      const clampedTy = Math.min(Math.max(ty, -maxTy), maxTy);
+      return {
+        tx: clampedTx,
+        ty: clampedTy,
+        overflowX: tx - clampedTx,
+        overflowY: ty - clampedTy,
+      };
     },
-    [nextLightbox, prevLightbox]
+    [getLightboxStageGeometry, getLightboxPaintedSize]
+  );
+
+  const applyLightboxTransform = useCallback((animate = false) => {
+    const { scale, tx, ty } = lightboxZoom.current;
+    const zoomed = scale > 1.001;
+    if (zoomed !== lightboxZoomedRef.current) {
+      lightboxZoomedRef.current = zoomed;
+      setLightboxZoomed(zoomed);
+    }
+    const stage = lightboxStageRef.current;
+    if (!stage) return;
+    if (lightboxTransitionTimer.current !== null) {
+      window.clearTimeout(lightboxTransitionTimer.current);
+      lightboxTransitionTimer.current = null;
+    }
+    stage.style.transition = "";
+    if (animate && !prefersReducedMotion()) {
+      stage.style.transition = "transform 180ms ease-out";
+      lightboxTransitionTimer.current = window.setTimeout(() => {
+        const current = lightboxStageRef.current;
+        if (current) current.style.transition = "";
+        lightboxTransitionTimer.current = null;
+      }, 200);
+    }
+    stage.style.transform =
+      scale === 1 && tx === 0 && ty === 0
+        ? ""
+        : `translate3d(${tx}px, ${ty}px, 0) scale(${scale})`;
+    stage.style.willChange = zoomed ? "transform" : "";
+  }, []);
+
+  const resetLightboxZoom = useCallback(
+    (animate = false) => {
+      lightboxZoom.current = { scale: 1, tx: 0, ty: 0 };
+      applyLightboxTransform(animate);
+    },
+    [applyLightboxTransform]
+  );
+
+  /**
+   * Transform-aware hit test against the painted image (contain-fit inside the
+   * letterboxed stage). Used by the backdrop-tap guard and double-tap so taps on
+   * the letterbox/backdrop keep closing the viewer, at rest and while zoomed.
+   */
+  const isPointOnPaintedImage = useCallback(
+    (clientX: number, clientY: number) => {
+      const img = lightboxImageRef.current;
+      const geom = getLightboxStageGeometry();
+      if (!img || !img.naturalWidth || !img.naturalHeight || !geom) return false;
+      const { scale, tx, ty } = lightboxZoom.current;
+      const localX = (clientX - geom.cx - tx) / scale + geom.width / 2;
+      const localY = (clientY - geom.cy - ty) / scale + geom.height / 2;
+      const painted = getLightboxPaintedSize(geom.width, geom.height);
+      const left = (geom.width - painted.width) / 2;
+      const top = (geom.height - painted.height) / 2;
+      return (
+        localX >= left &&
+        localX <= left + painted.width &&
+        localY >= top &&
+        localY <= top + painted.height
+      );
+    },
+    [getLightboxStageGeometry, getLightboxPaintedSize]
+  );
+
+  const zoomLightboxAtPoint = useCallback(
+    (clientX: number, clientY: number) => {
+      const geom = getLightboxStageGeometry();
+      if (!geom) return;
+      if (lightboxZoom.current.scale > 1.001) {
+        resetLightboxZoom(true);
+        return;
+      }
+      const scale = LIGHTBOX_DOUBLE_TAP_SCALE;
+      const localX = clientX - geom.cx;
+      const localY = clientY - geom.cy;
+      const clamped = clampLightboxPan(
+        scale,
+        localX - localX * scale,
+        localY - localY * scale
+      );
+      lightboxZoom.current = { scale, tx: clamped.tx, ty: clamped.ty };
+      applyLightboxTransform(true);
+    },
+    [getLightboxStageGeometry, clampLightboxPan, resetLightboxZoom, applyLightboxTransform]
+  );
+
+  const handleLightboxTap = useCallback(
+    (clientX: number, clientY: number) => {
+      if (!isPointOnPaintedImage(clientX, clientY)) {
+        lightboxTap.current = null;
+        return;
+      }
+      const now = performance.now();
+      const last = lightboxTap.current;
+      if (last && now - last.time < 300 && Math.hypot(clientX - last.x, clientY - last.y) < 25) {
+        lightboxTap.current = null;
+        markSuppressClose();
+        zoomLightboxAtPoint(clientX, clientY);
+        return;
+      }
+      lightboxTap.current = { time: now, x: clientX, y: clientY };
+    },
+    [isPointOnPaintedImage, markSuppressClose, zoomLightboxAtPoint]
+  );
+
+  const readLightboxPinch = useCallback(() => {
+    const points = Array.from(lightboxPointers.current.values());
+    if (points.length < 2) return null;
+    const [a, b] = points;
+    return {
+      distance: Math.hypot(a.x - b.x, a.y - b.y),
+      midX: (a.x + b.x) / 2,
+      midY: (a.y + b.y) / 2,
+    };
+  }, []);
+
+  const startLightboxPinch = useCallback(() => {
+    const geom = getLightboxStageGeometry();
+    const pinch = readLightboxPinch();
+    if (!geom || !pinch || pinch.distance < 1) return;
+    const { scale, tx, ty } = lightboxZoom.current;
+    lightboxGesture.current = {
+      kind: "pinch",
+      d0: pinch.distance,
+      s0: scale,
+      // Anchor in stage-local coordinates relative to the base center.
+      anchorX: (pinch.midX - geom.cx - tx) / scale,
+      anchorY: (pinch.midY - geom.cy - ty) / scale,
+    };
+    lightboxTap.current = null;
+    markSuppressClose();
+  }, [getLightboxStageGeometry, readLightboxPinch, markSuppressClose]);
+
+  const onLightboxPointerDown = useCallback(
+    (event: ReactPointerEvent<HTMLDivElement>) => {
+      if (event.pointerType === "mouse" && event.button !== 0) return;
+      if ((event.target as Element | null)?.closest?.("button")) return;
+      lightboxPointers.current.set(event.pointerId, { x: event.clientX, y: event.clientY });
+      if (lightboxPointers.current.size >= 2) {
+        startLightboxPinch();
+        return;
+      }
+      const { scale, tx, ty } = lightboxZoom.current;
+      if (scale > 1.001) {
+        lightboxGesture.current = {
+          kind: "pan",
+          id: event.pointerId,
+          startX: event.clientX,
+          startY: event.clientY,
+          startTx: tx,
+          startTy: ty,
+          moved: false,
+          startedAt: performance.now(),
+          overflowX: 0,
+          overflowY: 0,
+        };
+      } else {
+        lightboxGesture.current = {
+          kind: "swipe",
+          id: event.pointerId,
+          startX: event.clientX,
+          startY: event.clientY,
+        };
+      }
+    },
+    [startLightboxPinch]
+  );
+
+  const onLightboxPointerMove = useCallback(
+    (event: ReactPointerEvent<HTMLDivElement>) => {
+      if (!lightboxPointers.current.has(event.pointerId)) return;
+      lightboxPointers.current.set(event.pointerId, { x: event.clientX, y: event.clientY });
+      const gesture = lightboxGesture.current;
+      if (gesture.kind === "pinch") {
+        const geom = getLightboxStageGeometry();
+        const pinch = readLightboxPinch();
+        if (!geom || !pinch) return;
+        const nextScale = Math.min(
+          LIGHTBOX_MAX_SCALE,
+          Math.max(1, gesture.s0 * (pinch.distance / gesture.d0))
+        );
+        const rawTx = pinch.midX - geom.cx - gesture.anchorX * nextScale;
+        const rawTy = pinch.midY - geom.cy - gesture.anchorY * nextScale;
+        const clamped = clampLightboxPan(nextScale, rawTx, rawTy);
+        lightboxZoom.current = { scale: nextScale, tx: clamped.tx, ty: clamped.ty };
+        applyLightboxTransform();
+        return;
+      }
+      if (gesture.kind === "pan" && gesture.id === event.pointerId) {
+        const dx = event.clientX - gesture.startX;
+        const dy = event.clientY - gesture.startY;
+        if (Math.hypot(dx, dy) > 6) gesture.moved = true;
+        const scale = lightboxZoom.current.scale;
+        const clamped = clampLightboxPan(scale, gesture.startTx + dx, gesture.startTy + dy);
+        lightboxZoom.current = { scale, tx: clamped.tx, ty: clamped.ty };
+        gesture.overflowX = clamped.overflowX;
+        gesture.overflowY = clamped.overflowY;
+        applyLightboxTransform();
+      }
+    },
+    [
+      getLightboxStageGeometry,
+      readLightboxPinch,
+      clampLightboxPan,
+      applyLightboxTransform,
+    ]
+  );
+
+  const finishLightboxPointer = useCallback(
+    (event: ReactPointerEvent<HTMLDivElement>, cancelled: boolean) => {
+      if (!lightboxPointers.current.delete(event.pointerId)) return;
+      const gesture = lightboxGesture.current;
+      const remaining = lightboxPointers.current.size;
+      if (gesture.kind === "pinch") {
+        if (remaining >= 2) {
+          startLightboxPinch();
+          return;
+        }
+        if (remaining <= 1) {
+          const { scale, tx, ty } = lightboxZoom.current;
+          if (scale < 1.05) {
+            resetLightboxZoom(false);
+          } else {
+            const clamped = clampLightboxPan(scale, tx, ty);
+            lightboxZoom.current = { scale, tx: clamped.tx, ty: clamped.ty };
+            applyLightboxTransform();
+          }
+          lightboxGesture.current = { kind: "idle" };
+          lightboxTap.current = null;
+          markSuppressClose();
+        }
+        return;
+      }
+      if (gesture.kind === "pan" && gesture.id === event.pointerId) {
+        lightboxGesture.current = { kind: "idle" };
+        if (cancelled) return;
+        if (gesture.moved) {
+          markSuppressClose();
+          if (
+            Math.abs(gesture.overflowX) >= LIGHTBOX_EDGE_PUSH_PX &&
+            Math.abs(gesture.overflowX) > Math.abs(gesture.overflowY)
+          ) {
+            if (gesture.overflowX < 0) nextLightbox();
+            else prevLightbox();
+            resetLightboxZoom(false);
+            lightboxTap.current = null;
+          }
+          return;
+        }
+        if (performance.now() - gesture.startedAt < 400) {
+          handleLightboxTap(event.clientX, event.clientY);
+        }
+        return;
+      }
+      if (gesture.kind === "swipe" && gesture.id === event.pointerId) {
+        lightboxGesture.current = { kind: "idle" };
+        if (cancelled) return;
+        const deltaX = event.clientX - gesture.startX;
+        const deltaY = event.clientY - gesture.startY;
+        if (Math.abs(deltaX) >= 50 && Math.abs(deltaX) > Math.abs(deltaY)) {
+          markSuppressClose();
+          if (deltaX < 0) nextLightbox();
+          else prevLightbox();
+          return;
+        }
+        if (Math.abs(deltaX) < 10 && Math.abs(deltaY) < 10) {
+          handleLightboxTap(event.clientX, event.clientY);
+        }
+      }
+    },
+    [
+      startLightboxPinch,
+      resetLightboxZoom,
+      clampLightboxPan,
+      applyLightboxTransform,
+      markSuppressClose,
+      nextLightbox,
+      prevLightbox,
+      handleLightboxTap,
+    ]
+  );
+
+  const onLightboxPointerUp = useCallback(
+    (event: ReactPointerEvent<HTMLDivElement>) => finishLightboxPointer(event, false),
+    [finishLightboxPointer]
+  );
+  const onLightboxPointerCancel = useCallback(
+    (event: ReactPointerEvent<HTMLDivElement>) => finishLightboxPointer(event, true),
+    [finishLightboxPointer]
+  );
+
+  // Changing image or closing always drops back to 1x (no stale transform on
+  // the next image, no leftover pointers).
+  useEffect(() => {
+    lightboxPointers.current.clear();
+    lightboxGesture.current = { kind: "idle" };
+    lightboxTap.current = null;
+    lightboxZoom.current = { scale: 1, tx: 0, ty: 0 };
+    if (lightboxTransitionTimer.current !== null) {
+      window.clearTimeout(lightboxTransitionTimer.current);
+      lightboxTransitionTimer.current = null;
+    }
+    applyLightboxTransform();
+  }, [lightboxIndex, applyLightboxTransform]);
+
+  useEffect(
+    () => () => {
+      if (lightboxTransitionTimer.current !== null) {
+        window.clearTimeout(lightboxTransitionTimer.current);
+      }
+    },
+    []
   );
 
   // Backdrop tap zone: ONLY the painted image (object-contain inside a
   // letterboxed wrapper) counts as "inside"; taps on the black letterbox are
   // background taps and must close. next/image's `fill` spans the whole
-  // wrapper, so hit-test the contain-fit rect computed from the loaded
-  // natural aspect instead of trusting element bounds.
-  const lightboxImageRef = useRef<HTMLImageElement | null>(null);
-  const onLightboxImageClick = useCallback((event: ReactMouseEvent<HTMLDivElement>) => {
-    const img = lightboxImageRef.current;
-    if (!img || !img.naturalWidth || !img.naturalHeight) return; // not painted → let it close
-    const rect = event.currentTarget.getBoundingClientRect();
-    const ratio = img.naturalWidth / img.naturalHeight;
-    let w = rect.width;
-    let h = w / ratio;
-    if (h > rect.height) {
-      h = rect.height;
-      w = h * ratio;
-    }
-    const x = rect.left + (rect.width - w) / 2;
-    const y = rect.top + (rect.height - h) / 2;
-    const inside =
-      event.clientX >= x &&
-      event.clientX <= x + w &&
-      event.clientY >= y &&
-      event.clientY <= y + h;
-    if (inside) event.stopPropagation();
-  }, []);
+  // wrapper, so hit-test the contain-fit rect (transform-aware while zoomed)
+  // instead of trusting element bounds.
+  const onLightboxImageClick = useCallback(
+    (event: ReactMouseEvent<HTMLDivElement>) => {
+      if (isPointOnPaintedImage(event.clientX, event.clientY)) {
+        event.stopPropagation();
+      }
+    },
+    [isPointOnPaintedImage]
+  );
 
   const onLightboxBackdropClick = useCallback(() => {
     if (suppressClose.current) {
@@ -1036,14 +1420,16 @@ export function ProjectDetail({
         if (!lightboxImage) return null;
         return (
         <div
-          className="fixed inset-0 z-[70] flex items-center justify-center bg-black/90 backdrop-blur-sm p-4 sm:p-8 touch-pan-y select-none"
+          className="fixed inset-0 z-[70] flex items-center justify-center bg-black/90 backdrop-blur-sm p-4 sm:p-8 touch-pan-y select-none overflow-hidden"
           role="dialog"
           aria-modal="true"
           aria-label={t("section.projects.lightboxViewer")}
           onKeyDown={trapLightboxFocus}
           onClick={onLightboxBackdropClick}
           onPointerDown={onLightboxPointerDown}
+          onPointerMove={onLightboxPointerMove}
           onPointerUp={onLightboxPointerUp}
+          onPointerCancel={onLightboxPointerCancel}
         >
           <button
             ref={closeButtonRef}
@@ -1099,7 +1485,10 @@ export function ProjectDetail({
 
           <figure className="relative max-w-5xl w-full max-h-[85vh]">
             <div
-              className="relative w-full h-[80vh] max-h-[85vh]"
+              ref={lightboxStageRef}
+              className={`relative w-full h-[80vh] max-h-[85vh] ${
+                lightboxZoomed ? "touch-none" : ""
+              }`}
               onClick={onLightboxImageClick}
             >
               {/* Todas las imagenes del set viven montadas y apiladas; solo la
