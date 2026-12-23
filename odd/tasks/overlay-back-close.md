@@ -107,6 +107,7 @@ manuales con server de produccion.
   fija que un link de ruta entre rutas con el menu abierto (`Inicio` desde `/proyectos`)
   reemplaza el centinela (`push=0`, `replace=1`, `history.length` constante, un back a
   `/proyectos` y otro a `/`), cubriendo S5 sin huerfanos. Corrida completa verde.
-- **L12 (cierre de scope):** S1-S6 cubiertos; sin `pointer-gestures.md` porque el gesto
-  de puntero no cambia. `hooks/use-overlay-back.ts` conserva `history.state` con spread
-  y no deja listeners en reposo. Commit de la unidad y PR a continuacion.
+- **L12 (cierre de scope y entrega, 2026-12-23):** S1-S6 cubiertos; sin
+  `pointer-gestures.md` porque el gesto de puntero no cambia. `hooks/use-overlay-back.ts`
+  conserva `history.state` con spread y no deja listeners en reposo. Commit `de2c7bf`
+  en `feat/overlay-back-close`; PR #82 contra `main`, enlazado a `Closes #79`.
