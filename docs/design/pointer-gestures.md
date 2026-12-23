@@ -81,6 +81,18 @@ Caso medido en el toggle del navbar: el residuo tenía dos capas. El tap highlig
 
 ---
 
+### 12. Zoom táctil del lightbox: stage transformado, punteros por id
+
+Pinch y doble-tap amplían la imagen del visor sin dependencias (issue #83):
+
+- **Transformar solo el stage de la imagen** (`figure > div`), nunca el `<figure>`: las flechas, la X y el caption quedan fijos y no escalan. El `transform` (`translate3d` + `scale`) se escribe directo por ref, sin estado React por movimiento ni reflow; `will-change: transform` solo mientras hay zoom.
+- **`touch-action` por estado**: en reposo el overlay conserva `touch-pan-y` (el swipe horizontal sigue siendo nuestro); con zoom el stage pasa a `touch-none` para que el navegador no reclame el pan. El pinch necesita además seguimiento multi-puntero (`Map<pointerId, {x,y}>`): el `pointerup` de un dedo no debe interpretarse como swipe, y `pointercancel` limpia la sesión.
+- **Doble-tap en la imagen pintada** (no en el letterbox/backdrop): timing propio (<300ms, <25px) y zoom anclado al punto del tap (1x <-> 2.5x). El hit-test del rect contain-fit debe ser transform-aware: bajo zoom el `getBoundingClientRect()` del stage ya está escalado, asi que se calcula el rect base desde el `offsetParent` y se invierte el transform.
+- **Pan acotado con salida por borde**: con zoom, el arrastre se limita a la imagen escalada; el excedente horizontal tras el clamp se acumula y a ~60px navega a la imagen siguiente/anterior y reinicia el zoom (reemplaza el swipe en reposo). La transición programática del toggle respeta `prefers-reduced-motion`.
+- **Cualquier gesto de zoom/pan suprime el click sintético** (`suppressClose`, timeout ~400ms): si no, el click posterior cerraría el visor. El zoom se reinicia al cambiar de imagen y al cerrar; no agrega entradas de historial.
+
+---
+
 ## Caso canónico: lightbox del detalle de proyecto (2026-09-16 → 2026-10-02)
 
 Bug reportado por QA en 4 rondas; cada una fue una de las cancelaciones de arriba:
@@ -95,6 +107,7 @@ Bug reportado por QA en 4 rondas; cada una fue una de las cancelaciones de arrib
 | 5 | Controles invisibles sobre capturas de interfaz clara | Velo `bg-white/10` sobre imagen blanca. Medido: 3 de 11 capturas (luminancia 243 / 221 / 203) | `bg-black/40` en lo que puede caer sobre la imagen; `xl:bg-white/10` desde `xl`, donde ya no la toca |
 | 6 | Flechas ◀ ▶ recortadas ~28px en ventanas de 830–1144px | El `<figure>` es `relative` y va **después** en el DOM: sin `z-index` la imagen pintaba encima | `z-10` en los tres controles |
 | 7 | El lightbox no se podía recorrer con teclado | `onKeyDown` solo manejaba `Escape`; sin flechas solo quedaban botones ocultos bajo `nav` o el swipe | `←`/`→` con wrap-around + trap de foco (reglas 8-10) |
+| 8 | Faltaba zoom táctil en el visor mobile (issue #83) | Sin pinch/doble-tap/pan: solo swipe y backdrop | Stage de la imagen con transform por ref (`scale` 1x-3x), pinch/doble-tap anclados, pan acotado y empuje de borde (~60px) para cambiar de imagen + reset; regla 12 |
 
 Lección de sistema: **los tres modos de cancelación se combaten en el mismo lugar** — el contenedor de la interacción. Si una UX "se traba" al entrar/salir rápido, revisa primero si arrancó un scroll, drag o selección nativos.
 
