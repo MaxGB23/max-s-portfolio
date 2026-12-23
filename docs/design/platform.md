@@ -244,6 +244,15 @@
   descartado. Los links de ruta del menu usan `replace={mobileOpen}` para
   reemplazar el centinela en vez de dejar una entrada huerfana. Driver manual
   WebKit: `scripts/overlay-back.mjs`.
+- **Tap fuera del menu durante el gesto de back del OS: cierre + navegacion,
+  aceptado (issue #79).** En un telefono con gestos en pantalla lo normal es
+  tener el pulgar en la parte baja, lejos del header, asi que el gesto de back
+  arranca fuera del `<header>`: el `touchstart`/`mousedown` del cierre-por-fuera
+  consume el centinela con `history.back()` y el back del OS, al completarse,
+  popea la entrada real y navega. Es la suma esperada de "tocar fuera cierra el
+  menu" + el back del sistema en el mismo gesto; no se agrega delay ni se cambia
+  el evento de cierre. Un back iniciado dentro del menu (o sin tap fuera) consume
+  solo el centinela y deja la misma pagina.
 - **F5 dentro de una seccion: manda el ancla de la URL, no la posicion
   restaurada.** El hash lo escribe `announceArrival` al ATERRIZAR, y no hay
   ningun spy que lo actualice al scrollear, asi que la URL conserva la ULTIMA

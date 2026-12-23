@@ -167,7 +167,9 @@ en `components-detail.md` 4.5b (decision 2026-12-19).
   el label. Con el menu abierto, el back del sistema lo cierra y deja la misma
   pagina; toggle, tap fuera y links-ancla consumen la entrada centinela, y los
   links de ruta usan `replace={mobileOpen}` (issue #79, contrato en
-  `platform.md` 8).
+  `platform.md` 8). Un tap fuera que coincide con el gesto de back del OS cierra
+  el menu y luego navega: comportamiento aceptado (el pulgar vive abajo, fuera
+  del header; detalle en `platform.md` 8).
 - CTA "Contacto": `variant="primary" shape="pill" size="sm"` desktop;
   `size="sm" fullWidth className="text-base py-2.5 mt-6"` mobile (target de
   44px, igual que los links; ancho completo,
