@@ -62,3 +62,11 @@ driver WebKit manual con server de produccion.
   zoom verified in WebKit` (Z1 pinch/pan, Z2 doble-tap anclado y toggle, Z3 clamp +
   empuje de borde next/prev, Z4 flechas/cierre/reapertura/reduced-motion, Z5 back sin
   entrada extra de historial).
+- **L6 (suite local + commit, 2026-12-23):** `pnpm test` 135/135, `pnpm lint:docs` 0
+  bloqueantes (5 avisos C4 preexistentes), `pnpm audit:i18n` 0, `pnpm build` PASS,
+  `node scripts/navbar-active.mjs` PASS, `node scripts/mobile-anchor-jump.mjs` PASS
+  (un fallo intermitente preexistente en el primer intento, paso al repetir),
+  `pnpm qa` 4/4 (esta rama aun no trae el guard overlay-back de #82) y
+  `node scripts/lightbox-zoom.mjs` PASS contra el build de produccion. Work unit
+  `94379a8` en la rama `feat/lightbox-mobile-zoom`; PR contra `main` con
+  `Closes #83`.
