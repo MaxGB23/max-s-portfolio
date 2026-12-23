@@ -437,8 +437,18 @@ console.log("\n==== zoom / back contract ====");
     JSON.stringify({ scale: zoomed.scale, afterBack })
   );
   check(
-    afterBack.path === "/proyectos",
-    "Z5 zoom added no history entry (one back reaches the catalogue)"
+    afterBack.path === "/proyectos/caf",
+    "Z5 first back closes the zoomed lightbox and stays on the detail page (issue #79)"
+  );
+  await page.evaluate(() => window.history.back());
+  await page
+    .waitForURL((url) => url.pathname === "/proyectos", { timeout: 8000 })
+    .catch(() => {});
+  await page.waitForTimeout(400);
+  const backToCatalogue = await page.evaluate(() => location.pathname);
+  check(
+    backToCatalogue === "/proyectos",
+    "Z5 zoom added no history entry (a second back reaches the catalogue)"
   );
 }
 

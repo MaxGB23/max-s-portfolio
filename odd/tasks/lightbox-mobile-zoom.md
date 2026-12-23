@@ -70,3 +70,13 @@ driver WebKit manual con server de produccion.
   `node scripts/lightbox-zoom.mjs` PASS contra el build de produccion. Work unit
   `94379a8` en la rama `feat/lightbox-mobile-zoom`; PR contra `main` con
   `Closes #83`.
+- **L7 (integracion con #79, 2026-12-23):** merge de `origin/main` (PR #82 ya
+  mergeado) en `feat/lightbox-mobile-zoom`; unico conflicto en
+  `docs/design/components-detail.md` (se conservan los dos bullets: zoom y back).
+  Ajuste en `scripts/lightbox-zoom.mjs` Z5: con el contrato de back de #79, el
+  primer back cierra el visor y deja en `/proyectos/caf`; el segundo vuelve a
+  `/proyectos` (confirma que el zoom no agrega entradas). Verificacion combinada:
+  typecheck, test 135/135, lint:docs 0 bloqueantes, audit:i18n 0, build PASS; con
+  server de produccion: lightbox-zoom PASS, overlay-back PASS, `pnpm qa` 5/5,
+  navbar-active PASS (fallo intermitente de timing en el primer intento, paso al
+  repetir), mobile-anchor-jump PASS.
