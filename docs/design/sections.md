@@ -164,7 +164,10 @@ en `components-detail.md` 4.5b (decision 2026-12-19).
   texto el CTA queda a 32px del ultimo link contra 34px del ritmo (tokens.md 5.1).
   Eje de alineacion 44px intacto (`px-6` + `pl-5`); el underline del marker
   vive dentro del eje via un wrapper `relative inline-block` que abraza solo
-  el label.
+  el label. Con el menu abierto, el back del sistema lo cierra y deja la misma
+  pagina; toggle, tap fuera y links-ancla consumen la entrada centinela, y los
+  links de ruta usan `replace={mobileOpen}` (issue #79, contrato en
+  `platform.md` 8).
 - CTA "Contacto": `variant="primary" shape="pill" size="sm"` desktop;
   `size="sm" fullWidth className="text-base py-2.5 mt-6"` mobile (target de
   44px, igual que los links; ancho completo,

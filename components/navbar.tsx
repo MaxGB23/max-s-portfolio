@@ -8,6 +8,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { useScrollToAnchor, useScrollToTop } from "@/hooks/use-lenis";
 import { useActiveSection } from "@/hooks/use-active-section";
+import { useOverlayBack } from "@/hooks/use-overlay-back";
 import { Button } from "@/components/ui/button";
 import { LanguageToggle } from "@/components/language-toggle";
 import { useLanguage } from "@/contexts/language-context";
@@ -68,6 +69,13 @@ export function Navbar() {
   // Estado compartido desktop + mobile: mismo spy, mismo underline (D3).
   const activeSection = useActiveSection(spySections);
 
+  // El back del sistema cierra el menu abierto en vez de navegar (issue #79).
+  // El cierre desde la propia UI (toggle, fuera, link) consume la entrada de
+  // historial que abrio el hook.
+  const closeMobileMenu = useOverlayBack(mobileOpen, () =>
+    setMobileOpen(false)
+  );
+
   // Fuera de la home ninguna ancla existe en el documento: si se dejaran como
   // `#precios`, el click quedaria en la ruta actual apuntando a un id que no
   // esta. Se vuelven absolutas para volver a la home, y `#proyectos` se
@@ -126,7 +134,7 @@ export function Navbar() {
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent | TouchEvent) => {
       if (mobileOpen && navRef.current && !navRef.current.contains(e.target as Node)) {
-        setMobileOpen(false);
+        closeMobileMenu();
       }
     };
 
@@ -136,7 +144,7 @@ export function Navbar() {
       document.removeEventListener("mousedown", handleClickOutside);
       document.removeEventListener("touchstart", handleClickOutside);
     };
-  }, [mobileOpen]);
+  }, [mobileOpen, closeMobileMenu]);
 
   // Scroll: fondo (desktop) + auto-hide/show (mobile)
   useEffect(() => {
@@ -196,14 +204,17 @@ export function Navbar() {
   // implementación a propósito: los dos caminos (ancla e Inicio) se separaron
   // una vez y el que quedó fuera volvió a romperse en teléfono real.
   // Ver docs/issues/mobile-menu-scroll-cancelled.md.
-  const closeMenuThenScroll = (scroll: () => void) => {
+  const closeMenuThenScroll = (scroll: () => void, afterPop?: () => void) => {
     // Sin menú abierto no hay animación que esperar (desktop): el scroll sale
     // en el acto, como antes del doble rAF.
     if (!mobileOpen) {
       scroll();
       return;
     }
-    setMobileOpen(false);
+    // `afterPop` corre cuando la entrada centinela ya se consumio: es el unico
+    // momento en que un `replaceState` (p. ej. limpiar el hash en Inicio) cae
+    // sobre la entrada real y no sobre el centinela que se esta descartando.
+    closeMobileMenu(afterPop);
     requestAnimationFrame(() => {
       requestAnimationFrame(scroll);
     });
@@ -228,6 +239,15 @@ export function Navbar() {
       // pantalla, y copiar ese enlace manda a una seccion que ya no estas
       // viendo. Se limpia al pulsar, no al terminar el scroll: no se depende de
       // un callback que puede no dispararse si el visitante interrumpe.
+      // Con el menu mobile abierto la URL se limpia DESPUES de consumir el
+      // centinela de historial (`afterPop`): escribir antes solo cambiaria la
+      // entrada que `history.back()` descarta.
+      if (mobileOpen) {
+        closeMenuThenScroll(scrollToTop, () =>
+          window.history.replaceState(window.history.state, "", "/")
+        );
+        return;
+      }
       window.history.replaceState(window.history.state, "", "/");
       closeMenuThenScroll(scrollToTop);
     }
@@ -270,6 +290,7 @@ export function Navbar() {
         {/* Logo */}
         <Link
           href="/"
+          replace={mobileOpen}
           onClick={(e) => handleHomeClick(e, "/")}
           className="flex items-center gap-3 group"
           aria-label={t("nav.home")}
@@ -295,6 +316,7 @@ export function Navbar() {
               <Link
                 key={link.key}
                 href={href}
+                replace={mobileOpen}
                 aria-current={active ? "page" : undefined}
                 onClick={(e) => {
                   handleAnchorClick(e, href);
@@ -318,6 +340,7 @@ export function Navbar() {
           <Button asChild variant="primary" shape="pill" size="sm">
             <Link
               href={contactHref}
+              replace={mobileOpen}
               onClick={(e) => handleAnchorClick(e, contactHref)}
             >
               {t("nav.contact")}
@@ -330,7 +353,7 @@ export function Navbar() {
           {/* <DarkModeToggle /> */}
           <LanguageToggle />
           <button
-            onClick={() => setMobileOpen(!mobileOpen)}
+            onClick={() => (mobileOpen ? closeMobileMenu() : setMobileOpen(true))}
             aria-expanded={mobileOpen}
             aria-controls="mobile-menu"
             aria-label={mobileOpen ? t("nav.aria.closeMenu") : t("nav.aria.openMenu")}
@@ -374,6 +397,7 @@ export function Navbar() {
                     <Link
                       key={link.key}
                       href={href}
+                      replace={mobileOpen}
                       aria-current={active ? "page" : undefined}
                       onClick={(e) => {
                         handleAnchorClick(e, href);
@@ -407,6 +431,7 @@ export function Navbar() {
               >
                 <Link
                   href={contactHref}
+                  replace={mobileOpen}
                   onClick={(e) => handleAnchorClick(e, contactHref)}
                 >
                   {t("nav.contact")}
