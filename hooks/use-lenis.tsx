@@ -370,7 +370,11 @@ export function ScrollRestorer() {
   // de un hermano montado antes que `AnchorArrival`, no dentro de su efecto.
   useEffect(() => {
     const onPop = () => {
-      if (savedHomeScroll != null) {
+      // Solo promueve cuando el pop aterriza en la MISMA ruta donde se
+      // capturo: un back que solo cierra un overlay (centinela del menu o
+      // del lightbox) aun lleva la ruta actual y no debe consumir la posicion
+      // guardada de la grilla (el camino Volver la necesita intacta).
+      if (savedHomeScroll != null && window.location.pathname === savedHomePath) {
         pendingRestore = savedHomeScroll;
         scrollOwnerClaim = savedHomePath;
         savedHomeScroll = null;

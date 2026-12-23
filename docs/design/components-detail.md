@@ -311,6 +311,11 @@ margen vertical. Badge `px-3.5 py-1 text-xs 2xl:text-sm`: el `py-1` es
     efecto de gestion de foco depende del booleano `isLightboxOpen`, no de
     `lightboxIndex`: si dependiera del indice, cada flecha re-ejecutaria el efecto
     y capturaria un control del lightbox como "opener".
+  - Back del sistema: con el visor abierto, un back cierra el lightbox y deja al
+    visitante en la ficha; un segundo back sale como siempre (issue #79). X,
+    `Escape` y el backdrop consumen el centinela via `dismissLightbox`
+    (`useOverlayBack`), y cambiar de imagen con flechas o swipe no agrega
+    entradas de historial. Ver `platform.md` 8.
 
 ### 4.11 ProductsSection - NO RENDERIZADA
 

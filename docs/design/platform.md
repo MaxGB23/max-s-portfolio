@@ -226,7 +226,33 @@
   recalcula el limite de Lenis (`lenis.resize()`) y hace `scrollTo(target, {
   immediate: true })`. `saveHomeScroll` guarda tambien la RUTA donde se capturo
   (`savedHomePath`): es el valor que publican `takeHomeScroll` y el promotor de
-  `popstate` en la marca del bullet de la llegada con hash.
+  `popstate` en la marca del bullet de la llegada con hash. El promotor solo
+  promueve si `window.location.pathname === savedHomePath`: un back que solo
+  cierra un overlay (centinela del menu o del lightbox) aun lleva la ruta de la
+  ficha y no debe consumir la posicion guardada de la grilla que el Volver
+  necesita.
+- **Back del sistema con un overlay abierto: cierra el overlay, no navega
+  (issue #79).** `hooks/use-overlay-back.ts` (`useOverlayBack(isOpen, onClose)`)
+  empuja UNA entrada centinela misma-URL al abrir (spread de `history.state`:
+  conserva el arbol de Next), escucha `popstate` solo mientras el overlay vive y
+  retira el listener al cerrar/desmontar, asi que en reposo no hay listener ni
+  coste. El back del navegador consume el centinela y el hook cierra sin
+  escribir historial otra vez. Cerrar desde la UI (toggle/fuera/link del menu,
+  X/Escape/backdrop del lightbox) consume el centinela con `history.back()`;
+  `afterPop` corre cuando la entrada ya volvio, que es cuando un `replaceState`
+  cae sobre la entrada real (limpiar el hash de Inicio) y no sobre el centinela
+  descartado. Los links de ruta del menu usan `replace={mobileOpen}` para
+  reemplazar el centinela en vez de dejar una entrada huerfana. Driver manual
+  WebKit: `scripts/overlay-back.mjs`.
+- **Tap fuera del menu durante el gesto de back del OS: cierre + navegacion,
+  aceptado (issue #79).** En un telefono con gestos en pantalla lo normal es
+  tener el pulgar en la parte baja, lejos del header, asi que el gesto de back
+  arranca fuera del `<header>`: el `touchstart`/`mousedown` del cierre-por-fuera
+  consume el centinela con `history.back()` y el back del OS, al completarse,
+  popea la entrada real y navega. Es la suma esperada de "tocar fuera cierra el
+  menu" + el back del sistema en el mismo gesto; no se agrega delay ni se cambia
+  el evento de cierre. Un back iniciado dentro del menu (o sin tap fuera) consume
+  solo el centinela y deja la misma pagina.
 - **F5 dentro de una seccion: manda el ancla de la URL, no la posicion
   restaurada.** El hash lo escribe `announceArrival` al ATERRIZAR, y no hay
   ningun spy que lo actualice al scrollear, asi que la URL conserva la ULTIMA
